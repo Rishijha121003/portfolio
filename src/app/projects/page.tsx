@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: 'My Projects',
   alternates: { canonical: '/projects' },
   description:
-    'Selected projects by Rishi Jha featuring DormiQ, AssignFlow, LifeOS, Finora, Complaint Management System, and Blog Project.',
+    'Selected projects by Rishi Jha featuring DormiQ, AssignFlow, Finora, Complaint Management System, and Blog Project.',
   openGraph: {
-    title: 'My Projects | RISHI OS',
+    title: 'My Projects | Rishi Jha',
     description:
-      'Selected projects by Rishi Jha featuring DormiQ, AssignFlow, LifeOS, Finora, Complaint Management System, and Blog Project.',
+      'Selected projects by Rishi Jha featuring DormiQ, AssignFlow, Finora, Complaint Management System, and Blog Project.',
     type: 'website',
     images: [
       {

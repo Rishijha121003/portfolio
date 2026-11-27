@@ -11,7 +11,6 @@ export type RoutePath =
 export type ProjectSlug =
   | 'dormiq'
   | 'assignflow'
-  | 'lifeos'
   | 'finora'
   | 'complaint-management-system'
   | 'blog-project';
@@ -96,6 +95,7 @@ export interface ProjectRecord {
   image?: VerifiedImageAsset;
   githubUrl?: string;
   liveUrl?: string;
+  linksOmittedReason?: string;
   featured: boolean;
 }
 
@@ -222,6 +222,20 @@ export interface ContactPageData {
   channels: readonly ContactChannelPlaceholder[];
 }
 
+export type TechIconKey =
+  | 'python'
+  | 'fastapi'
+  | 'django'
+  | 'flask'
+  | 'postgresql'
+  | 'react'
+  | 'typescript'
+  | 'nodejs'
+  | 'docker'
+  | 'linux';
+
+export type PillarIconKey = 'build' | 'learn' | 'ship';
+
 export interface DualMarqueeData {
   visualTrackLabel: string;
   visualTiles: readonly VerifiedImageAsset[];
@@ -262,9 +276,13 @@ export interface ProjectsPageData {
 export interface HomeExploreItem {
   index: string;
   label: string;
-  href: Exclude<RoutePath, '/'>;
-  pathLabel: string;
+  href: ProjectRoutePath | RoutePath;
   description: string;
+  status?: string;
+  statusTag?: string;
+  projectType?: string;
+  technologies?: readonly string[];
+  image?: VerifiedImageAsset;
 }
 
 export interface HomeStructuralContent {
@@ -290,122 +308,13 @@ export interface HomeStructuralContent {
   explore: {
     eyebrow: string;
     heading: string;
-    directoryHint: string;
     items: readonly HomeExploreItem[];
   };
   closing: {
     eyebrow: string;
-    metaPath: string;
     heading: string;
     statementPlaceholder: string;
     ctaLabel: string;
     ctaHref: '/contact';
   };
-}
-
-/* ================================================== */
-/* Transitional Phase 2 Types (removed in Phase 4)    */
-/* ================================================== */
-
-export type SectionId = 'home' | 'work' | 'stack' | 'about' | 'contact';
-
-export interface NavItem {
-  id: SectionId;
-  label: string;
-  href: `#${SectionId}`;
-}
-
-export interface HeroFocusCard {
-  category: string;
-  title: string;
-  href: `#${SectionId}`;
-}
-
-export interface HeroMetric {
-  value: string;
-  label: string;
-}
-
-export interface PortfolioProfile {
-  initials: string;
-  firstName: string;
-  lastName: string;
-  fullName: string;
-  role: string;
-  subtitle: string;
-  tagline: string;
-  statement: string;
-  availabilityLabel: string;
-  focusCards: readonly HeroFocusCard[];
-  metrics: readonly HeroMetric[];
-}
-
-export interface ProjectItem {
-  number: string;
-  slug: string;
-  title: string;
-  tagline: string;
-  tech: readonly string[];
-  imageSrc: string;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
-  linkStatusLabel: string;
-}
-
-export type TechIconKey =
-  | 'python'
-  | 'fastapi'
-  | 'django'
-  | 'flask'
-  | 'postgresql'
-  | 'react'
-  | 'typescript'
-  | 'nodejs'
-  | 'docker'
-  | 'linux';
-
-export interface TechItem {
-  name: string;
-  icon: TechIconKey;
-}
-
-export type PillarIconKey = 'build' | 'learn' | 'ship';
-
-export interface AboutPillar {
-  title: string;
-  description: string;
-  icon: PillarIconKey;
-}
-
-export interface AboutContent {
-  eyebrow: string;
-  headlineLead: string;
-  headlineAccent: string;
-  paragraphs: readonly string[];
-  pillars: readonly AboutPillar[];
-  imageSrc: string;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
-  annotation: string;
-}
-
-export interface PendingContactChannel {
-  label: string;
-  status: string;
-  icon: ContactChannelIconKey;
-}
-
-export interface ContactContent {
-  eyebrow: string;
-  headlineLead: string;
-  headlineAccent: string;
-  subheading: string;
-  bgImageSrc: string;
-  bgImageAlt: string;
-  bgImageWidth: number;
-  bgImageHeight: number;
-  verificationNotice: string;
-  channels: readonly PendingContactChannel[];
 }

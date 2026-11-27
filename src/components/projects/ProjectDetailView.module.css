@@ -1,101 +1,91 @@
+/* Project Detail View — Modern Minimal Studio */
+
 .headerArea {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.875rem;
 }
 
 .techNote {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border-radius: var(--radius-xs);
-  border: var(--border-thin) dashed var(--border-subtle);
-  background-color: var(--bg-inset);
-  font-family: var(--font-mono);
-  font-size: 0.71875rem;
-  color: var(--text-muted);
-  max-width: 66ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0;
+  max-width: 62ch;
 }
 
 .bulletList {
-  margin-top: 6px;
-  padding-left: 18px;
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
 .twoColList {
-  margin-top: 6px;
-  padding-left: 18px;
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 6px 20px;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .roadmapGrid {
-  margin-top: 8px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 0.35rem;
 }
 
 .roadmapCard {
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  border: var(--border-thin) solid var(--border-subtle);
-  background-color: var(--bg-inset);
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-secondary);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0.6rem;
 }
 
 .roadmapTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .roadmapTitle {
-  font-family: var(--font-sans);
-  font-size: 0.84375rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .stageBadge {
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: var(--border-thin) solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.59375rem;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-canvas);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }
 
 .stageCompleted {
-  border-color: var(--accent-linux-border);
-  background-color: var(--accent-linux-soft);
-  color: var(--accent-linux);
+  background-color: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-hover);
 }
 
-.linksBar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.linksEmptyNote {
-  font-family: var(--font-mono);
-  font-size: 0.71875rem;
+.linksOmitted {
+  font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--text-muted);
+  font-style: italic;
+  margin-top: 0.5rem;
 }
-

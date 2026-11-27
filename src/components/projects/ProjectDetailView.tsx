@@ -12,7 +12,7 @@ interface ProjectDetailViewProps {
 }
 
 /**
- * Shared data-driven project detail view for AssignFlow, LifeOS, Finora, Complaint Management System, and Blog Project.
+ * Shared data-driven project detail view for AssignFlow, Finora, Complaint Management System, and Blog Project.
  */
 export function ProjectDetailView({
   slug,
@@ -24,8 +24,10 @@ export function ProjectDetailView({
 
   const HeadingTag = embedded ? 'h2' : 'h1';
   const SectionHeadingTag = embedded ? 'h3' : 'h2';
+  const isCompleted =
+    project.status === 'Completed' || project.status === 'Core Implemented';
 
-  const content = (
+  const headerContent = (
     <>
       <div className={caseStyles.topBar}>
         {onBackToProjects ? (
@@ -35,37 +37,45 @@ export function ProjectDetailView({
             onClick={onBackToProjects}
           >
             <span aria-hidden="true">←</span>
-            <span>Back to ~/projects</span>
+            <span>Back to Projects</span>
           </button>
         ) : (
           <Link href="/projects" className={caseStyles.backLink}>
             <span aria-hidden="true">←</span>
-            <span>Back to ~/projects</span>
+            <span>Back to Projects</span>
           </Link>
         )}
 
-        <span className={caseStyles.statusPill}>
-          <span className={caseStyles.linuxDot} aria-hidden="true" />
-          <span>{project.statusTag}</span>
+        <span
+          className={
+            isCompleted
+              ? caseStyles.statusPill
+              : `${caseStyles.statusPill} ${caseStyles.statusNeutral}`
+          }
+        >
+          {project.statusTag}
         </span>
       </div>
 
       <div className={detailStyles.headerArea}>
         <div className={caseStyles.eyebrowRow}>
-          <span>{`${project.index} // ${project.category.toUpperCase()}`}</span>
-          <span>{`~/projects/${project.slug}`}</span>
+          <span>{`${project.index} · ${project.category}`}</span>
+          {project.projectType ? <span>{project.projectType}</span> : null}
         </div>
 
         <HeadingTag className={caseStyles.title}>{project.title}</HeadingTag>
 
-        <p className={caseStyles.subtitle}>
-          {[project.projectType, project.origin].filter(Boolean).join(' · ')}
-        </p>
+        {project.origin ? (
+          <p className={caseStyles.subtitle}>{project.origin}</p>
+        ) : null}
 
         <p className={caseStyles.summary}>{project.overview}</p>
 
         {project.technologies.length > 0 ? (
-          <ul className={caseStyles.pillList} aria-label={`${project.title} technologies`}>
+          <ul
+            className={caseStyles.pillList}
+            aria-label={`${project.title} technologies`}
+          >
             {project.technologies.map((tech) => (
               <li key={tech} className={caseStyles.specPill}>
                 {tech}
@@ -77,11 +87,42 @@ export function ProjectDetailView({
         {project.technologiesNote ? (
           <p className={detailStyles.techNote}>{project.technologiesNote}</p>
         ) : null}
-      </div>
 
+        {project.githubUrl || project.liveUrl ? (
+          <div className={caseStyles.externalLinks}>
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={caseStyles.externalLink}
+              >
+                GitHub Repository ↗
+              </a>
+            ) : null}
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={caseStyles.externalLink}
+              >
+                Live Demo ↗
+              </a>
+            ) : null}
+          </div>
+        ) : project.linksOmittedReason ? (
+          <p className={detailStyles.linksOmitted}>{project.linksOmittedReason}</p>
+        ) : null}
+      </div>
+    </>
+  );
+
+  const bodyContent = (
+    <div className={caseStyles.caseBodyStack}>
       <div className={caseStyles.sectionsGrid}>
         <article className={caseStyles.sectionCard}>
-          <span className={caseStyles.sectionCode}>01 // PURPOSE</span>
+          <span className={caseStyles.sectionCode}>01 · Purpose</span>
           <SectionHeadingTag className={caseStyles.sectionHeading}>
             Problem &amp; Purpose
           </SectionHeadingTag>
@@ -89,7 +130,7 @@ export function ProjectDetailView({
         </article>
 
         <article className={caseStyles.sectionCard}>
-          <span className={caseStyles.sectionCode}>02 // MY ROLE &amp; DEVELOPMENT</span>
+          <span className={caseStyles.sectionCode}>02 · Role &amp; Development</span>
           <SectionHeadingTag className={caseStyles.sectionHeading}>
             My Role &amp; Development
           </SectionHeadingTag>
@@ -103,7 +144,7 @@ export function ProjectDetailView({
       </div>
 
       <article className={caseStyles.sectionCard}>
-        <span className={caseStyles.sectionCode}>03 // CAPABILITIES</span>
+        <span className={caseStyles.sectionCode}>03 · Capabilities</span>
         <SectionHeadingTag className={caseStyles.sectionHeading}>
           {project.featuresHeading}
         </SectionHeadingTag>
@@ -116,7 +157,7 @@ export function ProjectDetailView({
 
       {project.plannedVersions && project.plannedVersions.length > 0 ? (
         <article className={caseStyles.sectionCard}>
-          <span className={caseStyles.sectionCode}>04 // VERSION ROADMAP</span>
+          <span className={caseStyles.sectionCode}>04 · Version Roadmap</span>
           <SectionHeadingTag className={caseStyles.sectionHeading}>
             Completed vs. Planned Versions
           </SectionHeadingTag>
@@ -148,7 +189,7 @@ export function ProjectDetailView({
 
       {project.technicalHighlights && project.technicalHighlights.length > 0 ? (
         <article className={caseStyles.sectionCard}>
-          <span className={caseStyles.sectionCode}>04 // TECHNICAL HIGHLIGHTS</span>
+          <span className={caseStyles.sectionCode}>04 · Technical Highlights</span>
           <SectionHeadingTag className={caseStyles.sectionHeading}>
             Implementation &amp; Engineering Notes
           </SectionHeadingTag>
@@ -162,7 +203,7 @@ export function ProjectDetailView({
 
       {project.architectureNotes && project.architectureNotes.length > 0 ? (
         <article className={caseStyles.sectionCard}>
-          <span className={caseStyles.sectionCode}>04 // ARCHITECTURE</span>
+          <span className={caseStyles.sectionCode}>04 · Architecture</span>
           <SectionHeadingTag className={caseStyles.sectionHeading}>
             Repository &amp; System Structure
           </SectionHeadingTag>
@@ -173,52 +214,32 @@ export function ProjectDetailView({
           </ul>
         </article>
       ) : null}
-
-      {project.githubUrl || project.liveUrl ? (
-        <div className={detailStyles.linksBar}>
-          {project.githubUrl ? (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={caseStyles.backLink}
-            >
-              <span>GitHub Repository ↗</span>
-            </a>
-          ) : null}
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={caseStyles.backLink}
-            >
-              <span>Live Demo ↗</span>
-            </a>
-          ) : null}
-        </div>
-      ) : (
-        <p className={detailStyles.linksEmptyNote}>
-          {`Links: Public repository and live deployment URLs for ${project.title} are not published in this build.`}
-        </p>
-      )}
-    </>
+    </div>
   );
 
   if (embedded) {
-    return <div className={caseStyles.embeddedWrap}>{content}</div>;
+    return (
+      <div className={caseStyles.embeddedWrap}>
+        {headerContent}
+        {bodyContent}
+      </div>
+    );
   }
 
   return (
     <div className={caseStyles.page}>
-      <section className={caseStyles.pageHeader} aria-label={`${project.title} Details`}>
-        <Container>
-          <div className={caseStyles.embeddedWrap} style={{ padding: 0 }}>
-            {content}
-          </div>
-        </Container>
+      <section
+        className={caseStyles.headerSection}
+        aria-label={`${project.title} Header`}
+      >
+        <Container>{headerContent}</Container>
+      </section>
+      <section
+        className={caseStyles.bodySection}
+        aria-label={`${project.title} Details`}
+      >
+        <Container>{bodyContent}</Container>
       </section>
     </div>
   );
 }
-

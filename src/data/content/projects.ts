@@ -26,16 +26,16 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
     title: 'DormiQ',
     previousName: 'SmartHostel AI',
     shortDescription:
-      'A hostel management web application built by Team Impact Crew (5 members) supporting role-based dashboards, allotment workflows, room/bed tracking, and complaint management.',
+      'A hostel management web application built as a group project supporting role-based dashboards, allotment workflows, room/bed tracking, and complaint management.',
     overview:
       'DormiQ (previously named SmartHostel AI before its final rename) digitizes student onboarding, bed allotment, vacancy visibility, and hostel complaint tracking for Student, Warden, and Admin roles.',
     problemOrPurpose:
       'Manual hostel allotment registers and unorganized paper complaint logs make tracking bed vacancies and resolving maintenance requests slow across student hostels.',
     category: 'Hostel Management System',
     filterCategories: ['Full Stack'],
-    projectType: 'Team Project (5 Members)',
+    projectType: 'Group Project',
     status: 'Core Implemented',
-    statusTag: 'Team Project · Core Implemented',
+    statusTag: 'Group Project · Core Implemented',
     technologies: [
       'Python',
       'Flask',
@@ -62,18 +62,15 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Note: Later-phase concepts mentioned in project drafts (AI chatbot, email notifications, analytics dashboard, PDF/Excel reports) are not claimed as verified completed modules.',
     ],
     contribution:
-      'Worked collaboratively within Team Impact Crew (5 members) on defining hostel management workflows, application requirements, feature planning, role-based access expectations, and presenting the system at Cheque Mate.',
+      'Worked collaboratively in a group project on defining hostel management workflows, application requirements, feature planning, and role-based access expectations.',
     contributionBullets: [
-      'Collaborated within the 5-member Team Impact Crew on shared planning and project execution.',
+      'Collaborated within the project group on shared planning and execution.',
       'Contributed to defining hostel operations, bed allotment workflows, and Student, Warden, and Admin role-based access requirements.',
-      'Participated in preparing and pitching DormiQ in the Cheque Mate competition (Third Place team result).',
     ],
-    recognition: 'Third Place — Cheque Mate Project Pitching Competition',
-    team: {
-      name: 'Impact Crew',
-      size: 5,
-    },
     image: VERIFIED_IMAGES.dormiqPreview,
+    githubUrl: undefined,
+    liveUrl: undefined,
+    linksOmittedReason: 'Group project — repository not public',
     featured: false,
   },
   {
@@ -107,7 +104,7 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'JWT Cookie Authentication',
       'Pytest',
     ],
-    featuresHeading: 'README-Described Features (In Development)',
+    featuresHeading: 'Features in Development',
     features: [
       'Teacher and Student role-based authentication.',
       'Class join codes and student enrollment.',
@@ -121,7 +118,7 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Instructor analytics.',
       'Student deadlines and agenda.',
       'On-demand ZIP packaging of student submissions and CSV formula-injection sanitization.',
-      'Database migrations and automated tests (Pytest documented in README; test count not independently verified in this repository).',
+      'Database migrations and automated tests (Pytest).',
     ],
     technicalHighlights: [
       'Draft vs. Release grading state separation before publishing student marks.',
@@ -136,110 +133,15 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Structured feature prioritization, iterative refinements, and understanding of backend architecture and database workflows.',
       'Continuously testing and refining local builds while the project remains in development.',
     ],
-    featured: false,
-  },
-  {
-    id: 'lifeos',
-    index: '03',
-    slug: 'lifeos',
-    fsDirName: 'LifeOS',
-    route: '/projects/lifeos',
-    detailRoute: '/projects/lifeos',
-    title: 'LifeOS',
-    shortDescription:
-      'A personal productivity management application built incrementally in versioned stages to combine daily task organization with structured deterministic daily planning.',
-    overview:
-      'LifeOS organizes daily tasks, time estimates, and planning suggestions into a single structured system running locally, with V0.1 and V0.2 completed and V0.3+ scoped as future phases.',
-    problemOrPurpose:
-      'Disconnected to-do lists rarely help decide what fits realistically into a given day alongside longer-term goals and routines.',
-    category: 'Personal Productivity System',
-    filterCategories: ['Personal Projects'],
-    projectType: 'Personal Project',
-    status: 'In Progress',
-    statusTag: 'In Progress · V0.1–V0.2 Complete',
-    technologies: [
-      'React 18',
-      'TypeScript',
-      'Vite',
-      'FastAPI',
-      'SQLAlchemy 2.0',
-      'Pydantic v2',
-      'PostgreSQL',
-      'SQLite',
-      'Alembic',
-      'Vanilla CSS',
-    ],
-    technologiesNote:
-      'Frontend: React 18, TypeScript, Vite, Vanilla CSS Design System (#0B0E14 dark theme) · Backend: FastAPI, SQLAlchemy 2.0, Pydantic v2 · Database: PostgreSQL (Production Target) with automatic SQLite local dev fallback · Migrations: Alembic',
-    featuresHeading: 'Completed Modules (V0.1 & V0.2)',
-    features: [
-      'V0.1 — Task CRUD, task priorities, due dates and times.',
-      'V0.1 — Today, Upcoming, and Completed views.',
-      'V0.2 — Deterministic planning engine.',
-      'V0.2 — Smart planning suggestions and planning suggestion API.',
-      'V0.2 — Apply suggested plan workflow with estimated task duration.',
-    ],
-    plannedVersions: [
-      {
-        version: 'V0.1 — Task Management',
-        stage: 'Completed',
-        items: [
-          'Task CRUD.',
-          'Task priorities.',
-          'Due dates and times.',
-          'Today, Upcoming, and Completed views.',
-        ],
-      },
-      {
-        version: 'V0.2 — Smart Daily Planning',
-        stage: 'Completed',
-        items: [
-          'Deterministic planning engine.',
-          'Smart planning suggestions.',
-          'Planning suggestion API.',
-          'Apply suggested plan workflow.',
-          'Estimated task duration.',
-        ],
-      },
-      {
-        version: 'V0.3 — Personal Productivity Intelligence',
-        stage: 'Planning',
-        items: [
-          'Habit tracking and habit streaks.',
-          'Goals and milestones.',
-          'Daily review.',
-          'Productivity analytics.',
-        ],
-      },
-      {
-        version: 'V0.4 — Dynamic Replanning',
-        stage: 'Future',
-        items: ['Planned future milestone — not yet built.'],
-      },
-      {
-        version: 'V0.5 — AI Assistant',
-        stage: 'Future',
-        items: ['Planned future milestone — not yet built.'],
-      },
-    ],
-    technicalHighlights: [
-      'Full-stack architecture pairing React 18, TypeScript, and Vite with a FastAPI and SQLAlchemy 2.0 backend.',
-      'Custom Vanilla CSS Design System featuring a dedicated #0B0E14 dark theme.',
-      'PostgreSQL production target with automatic SQLite local development fallback and Alembic schema migrations.',
-      'Incremental versioned roadmap cleanly separating shipped V0.1–V0.2 functionality from V0.3–V0.5 planning.',
-      'Deterministic daily planning suggestions paired with estimated task duration.',
-    ],
-    contribution:
-      'Defined the personal productivity product vision, task management workflows, and deterministic smart daily planning approach across structured versioned milestones, with V0.1 and V0.2 working and V0.3–V0.5 planned.',
-    contributionBullets: [
-      'Established task priority, scheduling view (Today, Upcoming, Completed), and duration-aware deterministic planning logic.',
-      'Prioritized features across versioned milestones, keeping shipped V0.1–V0.2 modules distinct from planned future phases.',
-    ],
+    image: VERIFIED_IMAGES.assignflowPreview,
+    githubUrl: undefined,
+    liveUrl: undefined,
+    linksOmittedReason: 'Local development — repository not public',
     featured: false,
   },
   {
     id: 'finora',
-    index: '04',
+    index: '03',
     slug: 'finora',
     fsDirName: 'Finora',
     route: '/projects/finora',
@@ -264,7 +166,7 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Vanilla JavaScript',
       'REST APIs',
     ],
-    featuresHeading: 'README-Described Features (Ongoing)',
+    featuresHeading: 'Features in Development',
     features: [
       'Income and expense tracking.',
       'Custom income and expense categories.',
@@ -283,11 +185,15 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Planned income, expense, payment method categorization, and financial summary workflows alongside user-level data separation.',
       'Specified exact decimal precision and monetary data handling (`Numeric(12,2)` / `Decimal`) during ongoing local development.',
     ],
+    image: VERIFIED_IMAGES.finoraPreview,
+    githubUrl: undefined,
+    liveUrl: undefined,
+    linksOmittedReason: 'Local development — repository not public',
     featured: false,
   },
   {
     id: 'complaint-management-system',
-    index: '05',
+    index: '04',
     slug: 'complaint-management-system',
     fsDirName: 'ComplaintManagementSystem',
     route: '/projects/complaint-management-system',
@@ -326,11 +232,15 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Structured college assignment requirements covering full-stack complaint workflows and system organization.',
       'Maintained clear separation between the frontend repository and microservices-based Java, Spring Boot, and PostgreSQL backend.',
     ],
+    image: VERIFIED_IMAGES.cmsPreview,
+    githubUrl: undefined,
+    liveUrl: undefined,
+    linksOmittedReason: 'College assignment — separate frontend/backend repos not public',
     featured: false,
   },
   {
     id: 'blog-project',
-    index: '06',
+    index: '05',
     slug: 'blog-project',
     fsDirName: 'BlogProject',
     route: '/projects/blog-project',
@@ -364,6 +274,10 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
       'Implemented blog post creation, listing, editing, deletion, URL routing, and individual post detail views in Django.',
       'Integrated SQLite database storage and practiced Git/GitHub fundamentals as a structured training learning experience.',
     ],
+    image: VERIFIED_IMAGES.blogPreview,
+    githubUrl: undefined,
+    liveUrl: undefined,
+    linksOmittedReason: 'Training project — repository not public',
     featured: false,
   },
 ];
@@ -377,13 +291,13 @@ const DORMIQ_RECORD = PROJECT_RECORDS[0]!;
 export const PROJECTS_PAGE_DATA: ProjectsPageData = {
   intro: {
     eyebrow: '03 / PROJECT DIRECTORY',
-    pathLabel: '~/projects/',
+    pathLabel: 'PROJECTS',
     heading: 'My Projects',
     subtitle:
       "Projects I've explored, planned, and built through experimentation, problem-solving, and continuous learning.",
     introCopy:
       'From full-stack applications to backend systems, each project represents a step in my journey of understanding software development and turning ideas into practical solutions.',
-    filterLabel: '06 // PROJECTS',
+    filterLabel: '05 // PROJECTS',
   },
   developmentNote: {
     heading: 'Development Approach',
@@ -391,21 +305,18 @@ export const PROJECTS_PAGE_DATA: ProjectsPageData = {
       'Throughout my development journey, I explore ideas, make technical decisions, solve problems, and use modern development tools to turn concepts into working applications. Each project is an opportunity to strengthen my understanding of software development.',
   },
   featured: {
-    eyebrow: 'FEATURED TEAM PROJECT // CHEQUE MATE TOP 3',
+    eyebrow: 'FEATURED GROUP PROJECT',
     index: DORMIQ_RECORD.index,
     statusLabel: DORMIQ_RECORD.status,
     title: DORMIQ_RECORD.title,
     previousName: DORMIQ_RECORD.previousName ?? 'SmartHostel AI',
     description: DORMIQ_RECORD.shortDescription,
     category: DORMIQ_RECORD.category,
-    recognition:
-      DORMIQ_RECORD.recognition ??
-      'Third Place — Cheque Mate Project Pitching Competition',
-    teamSummary: 'Team Impact Crew · 5 Members',
+    recognition: 'Group Project',
+    teamSummary: 'Group Project',
     pills: [
       DORMIQ_RECORD.category,
-      'Team Impact Crew (5 members)',
-      'Third Place — Cheque Mate',
+      'Group Project',
     ],
     ctaLabel: 'View Case Study',
     ctaHref: '/projects/dormiq',
@@ -417,7 +328,7 @@ export const DORMIQ_CASE_STUDY: DormiqCaseStudyData = {
   title: 'DormiQ',
   index: '01',
   subtitle:
-    'Hostel Management System (Previously named SmartHostel AI) · Team Impact Crew',
+    'Hostel Management System (Previously named SmartHostel AI) · Group Project',
   coverImage: VERIFIED_IMAGES.dormiqPreview,
   diagramPlaceholderTitle: 'HOSTEL ROLE & WORKFLOW BOUNDARIES',
   diagramPlaceholderDetail:
@@ -426,7 +337,7 @@ export const DORMIQ_CASE_STUDY: DormiqCaseStudyData = {
     {
       code: '01 // OVERVIEW',
       title: 'Project Overview',
-      body: 'DormiQ (originally titled SmartHostel AI before its final rename) is a team-built Hostel Management System designed for Student, Warden, and Admin users. Developed by Team Impact Crew (5 members), it centralizes room allotment, bed vacancy visibility, student registration, and hostel complaint tracking.',
+      body: 'DormiQ (originally titled SmartHostel AI before its final rename) is a group-built Hostel Management System designed for Student, Warden, and Admin users. It centralizes room allotment, bed vacancy visibility, student registration, and hostel complaint tracking.',
       status: 'confirmed',
     },
     {
@@ -448,9 +359,9 @@ export const DORMIQ_CASE_STUDY: DormiqCaseStudyData = {
       status: 'confirmed',
     },
     {
-      code: '05 // RECOGNITION',
-      title: 'Cheque Mate Competition',
-      body: 'Team Impact Crew (5 members) presented DormiQ during the Cheque Mate project pitching competition at Sandip University and earned Third Place (Top 3) out of approximately 12–14 teams.',
+      code: '05 // TEAM COLLABORATION',
+      title: 'Group Project',
+      body: 'DormiQ was developed collaboratively as a group project during the Campus Recruitment Training (CRT) programme at Sandip University.',
       status: 'confirmed',
     },
     {

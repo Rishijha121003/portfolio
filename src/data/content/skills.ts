@@ -2,7 +2,7 @@ import type { SkillsPageContent } from '@/types/portfolio';
 
 export const SKILLS_PAGE_DATA: SkillsPageContent = {
   eyebrow: '05 / CAPABILITIES',
-  pathLabel: '~/skills/',
+  pathLabel: 'skills',
   heading: 'My Technical Skills',
   subtitle: "Technologies I've explored, practiced and continue to learn.",
   categories: [

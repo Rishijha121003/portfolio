@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'About Rishi Jha — CSE student at Sandip University, journey from Class 12 curiosity and Diploma to B.Tech, and aspirational Full Stack development.',
   openGraph: {
-    title: 'About | RISHI OS',
+    title: 'About | Rishi Jha',
     description:
       'About Rishi Jha — CSE student at Sandip University, journey from Class 12 curiosity and Diploma to B.Tech, and aspirational Full Stack development.',
     type: 'website',

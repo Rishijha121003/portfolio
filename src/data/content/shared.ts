@@ -16,6 +16,30 @@ export const VERIFIED_IMAGES = {
     height: 1200,
     alt: 'DormiQ project visual preview',
   },
+  assignflowPreview: {
+    src: '/images/assignflow-preview.jpg',
+    width: 1200,
+    height: 896,
+    alt: 'AssignFlow assignment grading and coursework workflow visual',
+  },
+  finoraPreview: {
+    src: '/images/finora-preview.jpg',
+    width: 1200,
+    height: 896,
+    alt: 'Finora personal finance and cashflow ledger visual',
+  },
+  cmsPreview: {
+    src: '/images/cms-preview.jpg',
+    width: 1200,
+    height: 896,
+    alt: 'Complaint Management System ticket queue workflow visual',
+  },
+  blogPreview: {
+    src: '/images/blog-preview.jpg',
+    width: 1200,
+    height: 896,
+    alt: 'Blog Project editorial publishing layout visual',
+  },
   contactBg: {
     src: '/images/contact-bg.jpg',
     width: 1376,

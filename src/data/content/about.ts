@@ -3,7 +3,7 @@ import { SITE_IDENTITY, VERIFIED_IMAGES } from '@/data/content/shared';
 
 export const ABOUT_PAGE_DATA: AboutPageData = {
   eyebrow: '02 / ABOUT',
-  pathLabel: '~/about/',
+  pathLabel: 'about',
   heading: 'ABOUT',
   subtitleTag: 'Darbhanga, Bihar · B.Tech CSE at Sandip University',
   workspaceImage: VERIFIED_IMAGES.aboutBuilder,

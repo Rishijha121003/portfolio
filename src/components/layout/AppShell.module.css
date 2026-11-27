@@ -1,50 +1,7 @@
 .portfolioRoot {
-  /* Scoped Portfolio Typography — Print Editorial System */
-  --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
-
-  /* Scoped Paper Surfaces */
-  --bg-canvas: #FAFAF9;
-  --bg-secondary: #F4F2EC;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #FFFFFF;
-  --bg-inset: #EDEAE3;
-  --bg-panel: #FFFFFF;
-
-  /* Scoped Hairlines */
-  --border: #E7E4DC;
-  --border-subtle: rgba(28, 25, 23, 0.08);
-  --border-strong: rgba(28, 25, 23, 0.18);
-
-  /* Scoped Amber Accents — restrained: links, indexes, small highlights */
-  --accent: #A16207;
-  --accent-linux: #A16207;
-  --accent-linux-bright: #A16207;
-  --accent-linux-soft: rgba(161, 98, 7, 0.09);
-  --accent-linux-border: rgba(161, 98, 7, 0.30);
-  --accent-linux-glow: transparent;
-  --accent-secondary: #6E6A63;
-  --accent-gradient: #A16207;
-
-  /* Scoped Typography Ink */
-  --text-primary: #1C1917;
-  --text-secondary: #4A4742;
-  --text-muted: #6E6A63;
-
-  /* Scoped Shadows — flat, minimal */
-  --glass-bg: #FFFFFF;
-  --glass-bg-strong: #FFFFFF;
-  --glass-border: #E7E4DC;
-  --glass-highlight: none;
-  --shadow-panel: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 24px rgba(28, 25, 23, 0.05);
-
-  /* Radii — small, restrained */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-pill: 9999px;
+  --font-display: var(--font-serif), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -58,16 +15,10 @@
   flex-direction: column;
   background-color: var(--bg-canvas);
   overflow-x: hidden;
-  transition:
-    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .shellExiting {
-  opacity: 0.55;
-  transform: scale(0.985);
-  filter: blur(2px);
+  opacity: 0.6;
   pointer-events: none;
 }
 
@@ -83,42 +34,5 @@
 .main {
   flex: 1;
   min-width: 0;
-}
-
-/* Phase 5 — Dark Editorial theme: flips portfolio tokens only */
-:global(html[data-theme='dark']) .portfolioRoot {
-  --bg-canvas: #171816;
-  --bg-secondary: #272823;
-  --bg-surface: #20211E;
-  --bg-elevated: #272823;
-  --bg-inset: #272823;
-  --bg-panel: #20211E;
-
-  --border: #383931;
-  --border-subtle: rgba(242, 240, 233, 0.08);
-  --border-strong: rgba(242, 240, 233, 0.18);
-
-  --accent: #D6A64B;
-  --accent-linux: #D6A64B;
-  --accent-linux-bright: #D6A64B;
-  --accent-linux-soft: rgba(214, 166, 75, 0.12);
-  --accent-linux-border: rgba(214, 166, 75, 0.32);
-  --accent-linux-glow: transparent;
-  --accent-secondary: #96938A;
-  --accent-gradient: #D6A64B;
-
-  --text-primary: #F2F0E9;
-  --text-secondary: #C2BFB5;
-  --text-muted: #96938A;
-
-  --glass-bg: #20211E;
-  --glass-bg-strong: #272823;
-  --glass-bg-subtle: #272823;
-  --glass-border: #383931;
-  --glass-highlight: none;
-  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 38px rgba(0, 0, 0, 0.35);
-
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  color-scheme: dark;
+  padding-top: 4.5rem;
 }

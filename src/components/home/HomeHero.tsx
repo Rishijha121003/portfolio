@@ -1,152 +1,116 @@
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Container } from '@/components/ui/Container';
+import {
+  ArrowRightIcon,
+  GitHubIcon,
+  LinkedInIcon,
+} from '@/components/ui/EditorialIcons';
+import { CONTACT_PAGE_DATA, SITE_IDENTITY } from '@/data/portfolio';
 import styles from './HomeHero.module.css';
 
-/**
- * Homepage hero — Print Editorial Developer Portfolio.
- * Left: eyebrow (exact professional headline), serif H1, proof strip.
- * Right: editorial dossier index card with verified facts only.
- */
 export function HomeHero() {
+  const githubChannel = CONTACT_PAGE_DATA.channels.find(
+    (c) => c.icon === 'github'
+  );
+  const linkedinChannel = CONTACT_PAGE_DATA.channels.find(
+    (c) => c.icon === 'linkedin'
+  );
+
   return (
-    <section className={styles.section} aria-labelledby="home-hero-heading">
-      <div className={styles.stage}>
-        {/* Editorial identity bar — a hairline, not a capsule */}
-        <header className={styles.metaBar} aria-label="Availability">
-          <span className={styles.metaDot} aria-hidden="true" />
-          <span className={styles.metaText}>AVAILABLE FOR OPPORTUNITIES</span>
-          <span className={styles.metaSep} aria-hidden="true">
-            ·
-          </span>
-          <span className={styles.metaFaint}>
-            B.Tech CSE @ Sandip University
-          </span>
-        </header>
+    <section id="home" className={styles.section} aria-labelledby="home-hero-heading">
+      {/* Decorative Lavender-Blue Geometry */}
+      <div className={styles.decorLayer} aria-hidden="true">
+        <span className={styles.circleTopRight} />
+        <span className={styles.circleBottomLeft} />
+        <span className={styles.verticalRule} />
+        <svg
+          className={styles.sparkle}
+          viewBox="0 0 32 32"
+          width="24"
+          height="24"
+          fill="currentColor"
+        >
+          <path d="M16 0 C17.5 11.5 20.5 14.5 32 16 C20.5 17.5 17.5 20.5 16 32 C14.5 20.5 11.5 17.5 0 16 C11.5 14.5 14.5 11.5 16 0 Z" />
+        </svg>
+      </div>
 
-        {/* Asymmetric hero split */}
-        <div className={styles.heroBody}>
-          <div className={styles.identityCol}>
-            <p className={styles.eyebrow}>Backend-Focused Full Stack Developer</p>
+      <Container>
+        <div className={styles.grid}>
+          {/* Left Column: Identity, Headline, Intro & CTAs */}
+          <div className={styles.contentCol}>
+            <div className={styles.eyebrowGroup}>
+              <p className={styles.eyebrow}>{SITE_IDENTITY.rolePlaceholder}</p>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+            </div>
 
-            <h1 id="home-hero-heading" className={styles.headline}>
-              Building scalable backends
-              <br />&amp; modern web products.
+            <h1 id="home-hero-heading" className={styles.heading}>
+              Rishi <em>Jha</em>
             </h1>
 
-            <p className={styles.statement}>
-              I&apos;m <strong>Rishi Jha</strong> — a Computer Science student at{' '}
-              <strong>Sandip University</strong> building backend systems with{' '}
-              <strong>Python</strong>, <strong>FastAPI</strong> and{' '}
-              <strong>PostgreSQL</strong>, with a bias for clean architecture and
-              real data integrity.
+            <p className={styles.subtitle}>
+              Building backend workflows and full-stack web applications.
             </p>
 
-            <div className={styles.actionRow}>
-              <Link href="/projects/assignflow" className={styles.primaryCta}>
-                View AssignFlow
-                <span aria-hidden="true">→</span>
+            <p className={styles.intro}>
+              B.Tech Computer Science student at Sandip University focused on
+              strengthening software fundamentals, relational databases, and API
+              development with Python, FastAPI, PostgreSQL, and REST APIs.
+            </p>
+
+            <div className={styles.ctaRow}>
+              <Link href="/projects" className="btn-primary">
+                <span>Explore Projects</span>
+                <ArrowRightIcon size={16} />
               </Link>
-              <a
-                href="https://github.com/Rishijha121003"
-                className={styles.secondaryCta}
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-                <span aria-hidden="true">↗</span>
-              </a>
+              <Link href="/contact" className="btn-secondary">
+                <span>Contact Me</span>
+              </Link>
             </div>
 
-            <p className={styles.proofStrip} aria-label="Core technologies">
-              FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · JWT cookie auth
-              <br />
-              row-level locking · on-demand ZIP packaging · CSV formula-injection sanitization ·
-              Pytest
-            </p>
+            <div className={styles.profileLinks} aria-label="Verified profiles">
+              {githubChannel ? (
+                <a
+                  href={githubChannel.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.profileLink}
+                >
+                  <GitHubIcon size={15} />
+                  <span>GitHub</span>
+                </a>
+              ) : null}
+
+              {linkedinChannel ? (
+                <a
+                  href={linkedinChannel.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.profileLink}
+                >
+                  <LinkedInIcon size={15} />
+                  <span>LinkedIn</span>
+                </a>
+              ) : null}
+            </div>
           </div>
 
-          {/* Right column — editorial dossier index card */}
-          <aside className={styles.dossier} aria-label="Current work and background">
-            <div className={styles.dossierHead}>
+          {/* Right Column: Laptop Portrait (original 1080x1446 aspect ratio preserved) */}
+          <div className={styles.mediaCol}>
+            <div className={styles.portraitFrame}>
               <Image
-                src="/images/rj-primary.svg"
-                alt="RJ monogram"
-                width={40}
-                height={40}
+                src="/images/Focused Work in Mint Studio.png"
+                alt="Rishi Jha working on a laptop"
+                width={1080}
+                height={1446}
                 priority
-                className={styles.dossierMark}
+                sizes="(max-width: 768px) 100vw, 420px"
+                className={styles.portraitImg}
               />
-              <div className={styles.dossierHeadText}>
-                <span className={styles.dossierName}>Rishi Jha</span>
-                <span className={styles.dossierRole}>
-                  Backend-Focused Full Stack Developer
-                </span>
-              </div>
             </div>
-
-            <dl className={styles.dossierRows}>
-              <div className={styles.dossierRow}>
-                <dt>EDUCATION</dt>
-                <dd>B.Tech CSE · Sandip University · 4th year</dd>
-              </div>
-              <div className={styles.dossierRow}>
-                <dt>BUILDING</dt>
-                <dd>
-                  AssignFlow — assignment lifecycle workflow, FastAPI ·
-                  SQLAlchemy 2 · PostgreSQL
-                </dd>
-              </div>
-              <div className={styles.dossierRow}>
-                <dt>SHIPPED</dt>
-                <dd>
-                  DormiQ — hostel allocation system · Team Impact Crew · 3rd,
-                  Cheque Mate pitch
-                </dd>
-              </div>
-              <div className={styles.dossierRow}>
-                <dt>CERTIFIED</dt>
-                <dd>HackerRank SQL certification</dd>
-              </div>
-              <div className={styles.dossierRow}>
-                <dt>BASE</dt>
-                <dd>Darbhanga, Bihar · India</dd>
-              </div>
-              <div className={styles.dossierRow}>
-                <dt>STATUS</dt>
-                <dd className={styles.statusValue}>Open to backend &amp; full-stack roles</dd>
-              </div>
-            </dl>
-
-            <Link href="/projects" className={styles.dossierLink}>
-              Browse all projects
-              <span aria-hidden="true">→</span>
-            </Link>
-          </aside>
+          </div>
         </div>
-
-        {/* Bottom mono strip — verified facts only */}
-        <footer className={styles.stripBar} aria-label="Highlights">
-          <span className={styles.stripItem}>
-            <strong>FastAPI · PostgreSQL · SQLAlchemy 2</strong>
-            <em>backend systems</em>
-          </span>
-          <span className={styles.stripSep} aria-hidden="true" />
-          <span className={styles.stripItem}>
-            <strong>DormiQ — 3rd</strong>
-            <em>Cheque Mate pitch</em>
-          </span>
-          <span className={styles.stripSep} aria-hidden="true" />
-          <span className={styles.stripItem}>
-            <strong>AssignFlow</strong>
-            <em>in progress · local development</em>
-          </span>
-          <span className={styles.stripSep} aria-hidden="true" />
-          <span className={styles.stripItem}>
-            <strong>RISHI OS</strong>
-            <em>simulated workspace</em>
-          </span>
-        </footer>
-      </div>
+      </Container>
     </section>
   );
 }

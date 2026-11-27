@@ -2,7 +2,7 @@ import type { JourneyRecord } from '@/types/portfolio';
 
 export const JOURNEY_PAGE_DATA = {
   eyebrow: '04 / JOURNEY LOG',
-  pathLabel: '~/journey/',
+  pathLabel: 'journey',
   heading: 'JOURNEY',
   subtitle: 'Academic progression, learning milestones, and team achievement.',
 } as const;
@@ -46,24 +46,22 @@ export const JOURNEY_ENTRIES: readonly JourneyRecord[] = [
   },
   {
     index: '04',
-    stageLabel: 'TEAM PROJECT',
-    period: 'CRT Hackathon',
-    status: 'Team Achievement',
-    title: 'Cheque Mate: Third Place',
-    subtitle: 'Team Impact Crew | Sandip University',
+    stageLabel: 'GROUP PROJECT',
+    period: 'CRT Programme',
+    status: 'Group Project',
+    title: 'DormiQ: Group Project',
+    subtitle: 'Sandip University',
     isFeatured: true,
-    highlightBadge: 'THIRD PLACE (TEAM COLLABORATION)',
-    iconType: 'trophy',
+    highlightBadge: 'GROUP PROJECT (COLLABORATION)',
+    iconType: 'tech',
     detail:
-      'As part of the three-month Campus Recruitment Training (CRT) programme, students worked on developing projects that were later presented in a project pitching competition called Cheque Mate. I participated as a member of the five-person team Impact Crew. We presented DormiQ and secured Third Place (Top 3) among approximately 12–14 participating teams.',
+      'As part of the three-month Campus Recruitment Training (CRT) programme at Sandip University, I collaborated in a group project to plan and build DormiQ, a hostel management web application.',
     highlightDetails: [
-      { label: 'Competition', value: 'Cheque Mate' },
-      { label: 'Achievement', value: 'Third Place' },
-      { label: 'Team', value: 'Impact Crew' },
+      { label: 'Programme', value: 'CRT' },
+      { label: 'Type', value: 'Group Project' },
       { label: 'Project', value: 'DormiQ' },
-      { label: 'Team size', value: '5 members' },
     ],
-    tags: ['Flask Backend', 'DormiQ', 'Team Impact Crew', 'Sandip University'],
+    tags: ['Flask Backend', 'DormiQ', 'Group Project', 'Sandip University'],
   },
   {
     index: '05',

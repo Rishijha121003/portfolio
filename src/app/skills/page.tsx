@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "My Technical Skills — Technologies I've explored, practiced and continue to learn.",
   openGraph: {
-    title: 'Skills | RISHI OS',
+    title: 'Skills | Rishi Jha',
     description:
       "My Technical Skills — Technologies I've explored, practiced and continue to learn.",
     type: 'website',

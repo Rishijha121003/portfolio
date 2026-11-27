@@ -33,7 +33,9 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      setTheme(storedTheme() ?? systemTheme());
+      const resolved = storedTheme() ?? systemTheme();
+      document.documentElement.dataset.theme = resolved;
+      setTheme(resolved);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Let's Connect — Reach Rishi Jha via email (rishijha130@gmail.com), LinkedIn, or GitHub.",
   openGraph: {
-    title: 'Contact | RISHI OS',
+    title: 'Contact | Rishi Jha',
     description:
       "Let's Connect — Reach Rishi Jha via email (rishijha130@gmail.com), LinkedIn, or GitHub.",
     type: 'website',

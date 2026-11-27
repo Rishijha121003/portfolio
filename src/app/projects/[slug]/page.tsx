@@ -27,7 +27,7 @@ export async function generateMetadata({
     alternates: { canonical: project.detailRoute },
     description: project.shortDescription,
     openGraph: {
-      title: `${project.title} | RISHI OS`,
+      title: `${project.title} | Rishi Jha`,
       description: project.shortDescription,
       type: 'article',
     },

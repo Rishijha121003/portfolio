@@ -1,44 +1,27 @@
 import type { Metadata } from 'next';
-import {
-  Barlow_Condensed,
-  Inter,
-  JetBrains_Mono,
-  Newsreader,
-  Plus_Jakarta_Sans,
-} from 'next/font/google';
+import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { PortfolioRootShell } from '@/components/layout/PortfolioRootShell';
+import { AppShell } from '@/components/layout/AppShell';
 import './globals.css';
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-plus-jakarta-sans',
-  display: 'swap',
-});
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-newsreader',
-  display: 'swap',
-});
-
-const barlowCondensed = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-barlow-condensed',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
@@ -60,10 +43,6 @@ export const metadata: Metadata = {
     default: 'Rishi Jha — Backend-Focused Full Stack Developer',
     template: '%s | Rishi Jha',
   },
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAF9' },
-    { media: '(prefers-color-scheme: dark)', color: '#171816' },
-  ],
   description:
     'Backend-Focused Full Stack Developer building with Python, FastAPI, PostgreSQL and SQLAlchemy 2 — projects and case studies of Rishi Jha.',
   openGraph: {
@@ -100,21 +79,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('portfolio-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();",
-          }}
-        />
-      </head>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <PortfolioRootShell footer={<SiteFooter />}>{children}</PortfolioRootShell>
+        <AppShell footer={<SiteFooter />}>{children}</AppShell>
       </body>
     </html>
   );

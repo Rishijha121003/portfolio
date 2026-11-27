@@ -3,7 +3,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import styles from './not-found.module.css';
 
 /**
- * Custom monochrome 404 window card inside the RISHI OS desktop environment.
+ * Custom monochrome 404 card for unmatched portfolio routes.
  */
 export default function NotFound() {
   return (

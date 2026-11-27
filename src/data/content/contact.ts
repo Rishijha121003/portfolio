@@ -3,7 +3,7 @@ import { VERIFIED_IMAGES } from '@/data/content/shared';
 
 export const CONTACT_PAGE_DATA: ContactPageData = {
   eyebrow: '06 // CONTACT',
-  pathLabel: '~/contact/',
+  pathLabel: 'contact',
   headingLead: "Let's",
   headingAccent: "Let's Connect",
   intro:

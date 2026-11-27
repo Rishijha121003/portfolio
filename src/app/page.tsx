@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { DualMarquee } from '@/components/home/DualMarquee';
-import { HomeClosing } from '@/components/home/HomeClosing';
-import { HomeExplore } from '@/components/home/HomeExplore';
+import { HomeAbout } from '@/components/home/HomeAbout';
+import { HomeConnect } from '@/components/home/HomeConnect';
+import { HomeEducation } from '@/components/home/HomeEducation';
 import { HomeHero } from '@/components/home/HomeHero';
-import { HomeIntroduction } from '@/components/home/HomeIntroduction';
+import { HomeProjects } from '@/components/home/HomeProjects';
+import { HomeTechnologies } from '@/components/home/HomeTechnologies';
 
 export const metadata: Metadata = {
   title: 'Backend-Focused Full Stack Developer',
@@ -22,10 +23,11 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <DualMarquee />
-      <HomeIntroduction />
-      <HomeExplore />
-      <HomeClosing />
+      <HomeProjects />
+      <HomeTechnologies />
+      <HomeAbout />
+      <HomeEducation />
+      <HomeConnect />
     </>
   );
 }

@@ -1,34 +1,49 @@
-import Image from 'next/image';
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { FOOTER_STATUS_TEXT, SITE_IDENTITY } from '@/data/portfolio';
+import { CONTACT_PAGE_DATA, SITE_IDENTITY } from '@/data/portfolio';
 import styles from './SiteFooter.module.css';
 
-/**
- * Reusable static monochrome footer kept as a React Server Component in normal document flow.
- */
 export function SiteFooter() {
+  const emailChannel = CONTACT_PAGE_DATA.channels.find((c) => c.icon === 'email');
+  const githubChannel = CONTACT_PAGE_DATA.channels.find((c) => c.icon === 'github');
+  const linkedinChannel = CONTACT_PAGE_DATA.channels.find((c) => c.icon === 'linkedin');
+
   return (
     <footer className={styles.footer}>
       <Container>
         <div className={styles.inner}>
-          <div className={styles.left}>
-            <span className={styles.footerLogoMark} aria-hidden="true">
-              <Image
-                src="/images/rj-black.svg"
-                alt="RJ Monogram"
-                width={15}
-                height={15}
-                className={styles.footerLogoImg}
-              />
-            </span>
-            <span className={styles.brandInitials}>{SITE_IDENTITY.initials}</span>
-            <span className={styles.slash} aria-hidden="true">/</span>
-            <span>{SITE_IDENTITY.fullName}</span>
+          <div className={styles.brandCol}>
+            <Link href="/" className={styles.wordmark}>
+              {SITE_IDENTITY.fullName}
+            </Link>
+            <p className={styles.copyright}>
+              © {new Date().getFullYear()} {SITE_IDENTITY.fullName}
+            </p>
           </div>
 
-          <div className={styles.right}>
-            <span className={styles.marker} aria-hidden="true" />
-            <span>{FOOTER_STATUS_TEXT}</span>
+          <div className={styles.linksRow}>
+            <nav className={styles.navGroup} aria-label="Footer Navigation">
+              <Link href="/">Home</Link>
+              <Link href="/projects">Projects</Link>
+              <Link href="/journey">Journey</Link>
+              <Link href="/skills">Skills</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
+
+            <div className={styles.socialGroup} aria-label="External Profiles">
+              {githubChannel ? (
+                <a href={githubChannel.href} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              ) : null}
+              {linkedinChannel ? (
+                <a href={linkedinChannel.href} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              ) : null}
+              {emailChannel ? <a href={emailChannel.href}>Email</a> : null}
+            </div>
           </div>
         </div>
       </Container>

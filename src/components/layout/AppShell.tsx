@@ -12,7 +12,7 @@ interface AppShellProps {
 
 /**
  * Editorial layout shell for the portfolio — hosts the unified upper navigation bar,
- * the content column, and the footer. RISHI OS renders outside this shell.
+ * the content column, and the footer.
  */
 export function AppShell({
   children,

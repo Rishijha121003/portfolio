@@ -1,9 +1,8 @@
 .footer {
-  border-top: 1px solid var(--border);
-  background-color: var(--bg-canvas);
-  padding-block: 1.75rem;
-  position: relative;
-  z-index: 10;
+  border-top: 1px solid #263354;
+  background-color: #17233F;
+  color: #F3F5FF;
+  padding-block: 2.5rem;
 }
 
 .inner {
@@ -14,67 +13,66 @@
   flex-wrap: wrap;
 }
 
-.left {
+.brandCol {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.wordmark:hover {
+  color: #C9D8FF;
+}
+
+.copyright {
+  font-size: 0.875rem;
+  color: #B9C7E0;
+}
+
+.linksRow {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.navGroup,
+.socialGroup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: #B9C7E0;
 }
 
-.footerLogoMark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background-color: rgba(244, 242, 236, 0.6);
-  border: 1px solid var(--border);
-  opacity: 0.85;
-  transition: all 180ms ease;
+.navGroup a,
+.socialGroup a {
+  padding-block: 0.25rem;
+  transition: color var(--transition-fast);
 }
 
-.footer:hover .footerLogoMark {
-  opacity: 1;
-  border-color: rgba(161, 98, 7, 0.4);
+.navGroup a:hover,
+.socialGroup a:hover {
+  color: #C9D8FF;
 }
 
-.footerLogoImg {
-  width: 14px;
-  height: 14px;
-  object-fit: contain;
-}
+@media (max-width: 640px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 
-.brandInitials {
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.slash {
-  color: var(--text-muted);
-}
-
-.right {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.marker {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #A16207;
-  flex-shrink: 0;
-}
-
-:global(html[data-theme='dark']) .footerLogoImg {
-  filter: invert(1);
+  .linksRow {
+    gap: 1.25rem;
+  }
 }

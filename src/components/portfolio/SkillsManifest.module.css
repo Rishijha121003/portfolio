@@ -1,12 +1,26 @@
 .pageHeader {
-  padding-block: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
-  background-color: var(--bg-canvas);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem);
+  background: radial-gradient(
+      circle at 85% 20%,
+      rgba(201, 216, 255, 0.4) 0%,
+      transparent 48%
+    ),
+    var(--bg-canvas);
+}
+
+:global([data-theme="dark"]) .pageHeader {
+  background: radial-gradient(
+      circle at 85% 20%,
+      rgba(36, 99, 235, 0.14) 0%,
+      transparent 48%
+    ),
+    var(--bg-canvas);
 }
 
 .pageMain {
   padding-block: clamp(2rem, 4vw, 3.25rem) clamp(3.5rem, 7vw, 5.5rem);
-  border-top: var(--border-thin) solid var(--border-subtle);
-  background-color: var(--bg-canvas);
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-secondary);
 }
 
 .embeddedWrap {
@@ -76,24 +90,21 @@
 
 .categoryCard {
   padding: 1.5rem;
-  border-radius: 18px;
-  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
   background-color: var(--bg-surface);
-  backdrop-filter: blur(20px);
-  box-shadow:
-    0 10px 30px rgba(28, 25, 23, 0.4),
-    inset 0 1px 0 var(--border-subtle);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .categoryCard:hover {
-  transform: translateY(-3px);
-  border-color: rgba(161, 98, 7, 0.35);
-  box-shadow:
-    0 16px 36px rgba(28, 25, 23, 0.5)
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
 }
 
 .categoryHeader {
@@ -102,7 +113,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: var(--border-thin) solid var(--border-subtle);
+  border-bottom: 1px solid var(--border);
 }
 
 .categoryTitleWrap {
@@ -143,9 +154,8 @@
 .skillRow {
   padding: 9px 12px;
   border-radius: var(--radius-xs);
-  border: var(--border-thin) solid var(--border-subtle);
-  background-color: var(--bg-inset);
-  box-shadow: var(--neu-shadow-inset-xs);
+  border: 1px solid var(--border);
+  background-color: var(--bg-muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,8 +167,8 @@
 }
 
 .skillRow:hover {
-  border-color: var(--accent-linux-border);
-  background-color: var(--bg-elevated);
+  border-color: var(--accent);
+  background-color: var(--bg-surface);
 }
 
 .skillName {

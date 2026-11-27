@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: 'DormiQ Case Study',
   alternates: { canonical: '/projects/dormiq' },
   description:
-    'DormiQ (previously SmartHostel AI) — Hostel Management System built by Team Impact Crew (5 members), Third Place at Cheque Mate.',
+    'DormiQ (previously SmartHostel AI) — Hostel Management System built as a group project.',
   openGraph: {
-    title: 'DormiQ Case Study | RISHI OS',
+    title: 'DormiQ Case Study | Rishi Jha',
     description:
-      'DormiQ (previously SmartHostel AI) — Hostel Management System built by Team Impact Crew (5 members), Third Place at Cheque Mate.',
+      'DormiQ (previously SmartHostel AI) — Hostel Management System built as a group project.',
     type: 'article',
     images: [
       {

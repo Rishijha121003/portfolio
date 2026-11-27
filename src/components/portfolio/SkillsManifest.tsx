@@ -7,7 +7,7 @@ interface SkillsManifestProps {
 }
 
 /**
- * Shared categorized technical skills view rendered both on /skills and inside the RISHI OS Skills application.
+ * Shared categorized technical skills view rendered on /skills.
  */
 export function SkillsManifest({ embedded = false }: SkillsManifestProps) {
   const { eyebrow, pathLabel, heading, subtitle, categories } = SKILLS_PAGE_DATA;

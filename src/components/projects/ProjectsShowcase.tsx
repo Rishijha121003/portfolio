@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import {
@@ -27,156 +28,6 @@ const CATEGORY_SHORT_LABELS: Record<ProjectFilterCategory, string> = {
   'Personal Projects': 'Personal',
   'Learning / Training': 'Learning',
 };
-
-function ProjectVisualMockup({ project }: { project: ProjectRecord }) {
-  switch (project.id) {
-    case 'dormiq':
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>dormiq · hostel / allotment</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.pipelineRow}>
-              <span className={styles.pipelineStepActive}>Student Portal</span>
-              <span className={styles.pipelineArrow}>→</span>
-              <span className={styles.pipelineStep}>Bed Allocation</span>
-              <span className={styles.pipelineArrow}>→</span>
-              <span className={styles.pipelineStep}>Warden Queue</span>
-            </div>
-            <div className={styles.mockupMetaRow}>
-              <span className={styles.mockupTag}>Python Flask</span>
-              <span className={styles.mockupTag}>Team Impact Crew (5)</span>
-              <span className={styles.mockupTag}>Cheque Mate 3rd</span>
-            </div>
-          </div>
-        </div>
-      );
-    case 'assignflow':
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>assignflow · speedgrader</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.pipelineRow}>
-              <span className={styles.pipelineStepActive}>Submission PDF</span>
-              <span className={styles.pipelineArrow}>→</span>
-              <span className={styles.pipelineStep}>SpeedGrader</span>
-              <span className={styles.pipelineArrow}>→</span>
-              <span className={styles.pipelineStep}>Grade Release</span>
-            </div>
-            <div className={styles.mockupMetaRow}>
-              <span className={styles.mockupTag}>FastAPI 0.110</span>
-              <span className={styles.mockupTag}>JWT Auth</span>
-              <span className={styles.mockupTag}>Pytest Suite</span>
-            </div>
-          </div>
-        </div>
-      );
-    case 'lifeos':
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>lifeos · plan / today</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.statMiniGrid}>
-              <div className={styles.miniStat}>
-                <span className={styles.miniLabel}>TASK VIEWS</span>
-                <span className={styles.miniValue}>Today · Upcoming</span>
-              </div>
-              <div className={styles.miniStat}>
-                <span className={styles.miniLabel}>PLANNING ENGINE</span>
-                <span className={styles.miniValue}>Deterministic V2</span>
-              </div>
-              <div className={styles.miniStat}>
-                <span className={styles.miniLabel}>BACKEND</span>
-                <span className={styles.miniValueSuccess}>FastAPI · SQLAlchemy 2</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    case 'finora':
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>finora · cashflow</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.finBarChart}>
-              <div className={styles.barCol} style={{ height: '45%' }} />
-              <div className={styles.barCol} style={{ height: '70%' }} />
-              <div className={styles.barCol} style={{ height: '55%' }} />
-              <div className={styles.barColActive} style={{ height: '90%' }} />
-              <div className={styles.barCol} style={{ height: '65%' }} />
-              <div className={styles.barCol} style={{ height: '80%' }} />
-            </div>
-            <span className={styles.finLabel}>Monthly Cashflow &amp; Budget Analytics</span>
-          </div>
-        </div>
-      );
-    case 'complaint-management-system':
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>campus · complaints</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.ticketPillRow}>
-              <span className={styles.ticketBadgeNew}>Ticket queue</span>
-              <span className={styles.ticketRole}>Student</span>
-              <span className={styles.ticketStatusResolved}>Status tracking</span>
-            </div>
-          </div>
-        </div>
-      );
-    default:
-      return (
-        <div className={styles.mockupContainer}>
-          <div className={styles.mockupBrowserBar}>
-            <div className={styles.browserDots}>
-              <span className={styles.dotRed} />
-              <span className={styles.dotYellow} />
-              <span className={styles.dotGreen} />
-            </div>
-            <span className={styles.browserUrl}>django · posts</span>
-          </div>
-          <div className={styles.mockupContent}>
-            <div className={styles.codeSnippetRow}>
-              <code>urls.py — structured URL routing</code>
-            </div>
-          </div>
-        </div>
-      );
-  }
-}
 
 function ProjectActionButton({
   project,
@@ -214,9 +65,13 @@ function ProjectActionButton({
   );
 }
 
-/**
- * Modern Featured Projects Showcase & Architecture Gallery
- */
+function getStatusClassName(status: ProjectRecord['status']): string {
+  if (status === 'Completed' || status === 'Core Implemented') {
+    return `${styles.statusBadge} ${styles.statusDone}`;
+  }
+  return `${styles.statusBadge} ${styles.statusProgress}`;
+}
+
 export function ProjectsShowcase({
   embedded = false,
   onOpenProject,
@@ -262,7 +117,7 @@ export function ProjectsShowcase({
   };
 
   const searchBar = (
-    <div className={styles.searchPill}>
+    <div className={styles.searchBox}>
       <svg
         className={styles.searchIcon}
         viewBox="0 0 16 16"
@@ -289,7 +144,7 @@ export function ProjectsShowcase({
           onClick={() => setSearchQuery('')}
           aria-label="Clear search query"
         >
-          ✕
+          Clear
         </button>
       ) : null}
     </div>
@@ -302,7 +157,7 @@ export function ProjectsShowcase({
           <p className={styles.emptyTitle}>No matching projects found.</p>
           <button
             type="button"
-            className={styles.clearBtn}
+            className={styles.resetBtn}
             onClick={() => {
               setActiveCategory('All');
               setSearchQuery('');
@@ -313,86 +168,69 @@ export function ProjectsShowcase({
         </div>
       ) : null}
 
-      {/* Unified Bento Projects Grid */}
       {filteredProjects.length > 0 ? (
         <div className={styles.cardsGrid}>
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className={styles.projectBentoCard}
+              className={styles.projectCard}
               aria-labelledby={`project-heading-${project.slug}`}
             >
-              {/* Visual Mockup Header */}
-              <ProjectVisualMockup project={project} />
+              {project.image ? (
+                <div className={styles.cardMedia}>
+                  <Image
+                    src={project.image.src}
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
+                    sizes="(max-width: 900px) 100vw, 540px"
+                    className={styles.cardMediaImg}
+                  />
+                </div>
+              ) : null}
 
-              <div className={styles.cardMain}>
-                <div className={styles.cardHeader}>
-                  <div className={styles.cardHeaderLeft}>
-                    <span className={styles.cardCategoryChip}>
-                      {project.category}
-                    </span>
-                    {project.projectType ? (
-                      <span
-                        className={
-                          project.projectType.includes('Personal')
-                            ? styles.projectTypePersonal
-                            : styles.projectTypeTeam
-                        }
-                      >
-                        {project.projectType}
-                      </span>
-                    ) : null}
+              <div className={styles.cardTop}>
+                <div className={styles.cardMetaRow}>
+                  <div className={styles.cardMetaLeft}>
+                    <span className={styles.indexLabel}>{project.index}</span>
+                    <span className={styles.categoryLabel}>{project.category}</span>
                   </div>
-
-                  <span
-                    className={
-                      project.status === 'Completed'
-                        ? `${styles.statusBadge} ${styles.statusCompleted}`
-                        : styles.statusBadge
-                    }
-                  >
-                    <span className={styles.statusDot} />
-                    <span>{project.status}</span>
+                  <span className={getStatusClassName(project.status)}>
+                    {project.status}
                   </span>
                 </div>
 
                 <div className={styles.cardTitleBlock}>
-                  <div className={styles.cardTitleRow}>
-                    <CardHeadingTag
-                      id={`project-heading-${project.slug}`}
-                      className={styles.cardTitle}
-                    >
-                      {project.title}
-                    </CardHeadingTag>
-                    {project.slug === 'dormiq' && project.recognition ? (
-                      <span
-                        className={styles.recognitionMiniBadge}
-                        title={project.recognition}
-                      >
-                        🏆 3rd Place (Team)
-                      </span>
-                    ) : null}
-                  </div>
-                  {project.origin ? (
-                    <p className={styles.cardOrigin}>{project.origin}</p>
+                  <CardHeadingTag
+                    id={`project-heading-${project.slug}`}
+                    className={styles.cardTitle}
+                  >
+                    {project.title}
+                  </CardHeadingTag>
+                  {project.projectType || project.origin ? (
+                    <p className={styles.cardSubMeta}>
+                      {[project.projectType, project.origin].filter(Boolean).join(' · ')}
+                    </p>
                   ) : null}
                 </div>
 
                 <p className={styles.cardDescription}>{project.shortDescription}</p>
+              </div>
 
+              <div className={styles.cardBottom}>
                 {project.technologies.length > 0 ? (
                   <ul
                     className={styles.techList}
                     aria-label={`${project.title} technologies`}
                   >
-                    {project.technologies.slice(0, 4).map((tech) => (
+                    {project.technologies.slice(0, 5).map((tech) => (
                       <li key={tech} className={styles.techPill}>
                         {tech}
                       </li>
                     ))}
-                    {project.technologies.length > 4 ? (
+                    {project.technologies.length > 5 ? (
                       <li className={styles.techPillMuted}>
-                        {`+${project.technologies.length - 4}`}
+                        {`+${project.technologies.length - 5}`}
                       </li>
                     ) : null}
                   </ul>
@@ -402,12 +240,12 @@ export function ProjectsShowcase({
                   </p>
                 )}
 
-                <div className={styles.cardFooter}>
+                <div className={styles.cardActions}>
                   <ProjectActionButton
                     project={project}
                     label={project.slug === 'dormiq' ? 'View Case Study' : 'View Details'}
                     onOpenProject={onOpenProject}
-                    className={styles.cardDetailsBtn}
+                    className={styles.primaryAction}
                   />
 
                   {project.githubUrl ? (
@@ -415,11 +253,9 @@ export function ProjectsShowcase({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.cardLinkIcon}
-                      aria-label={`${project.title} GitHub repository`}
+                      className={styles.secondaryAction}
                     >
-                      <span>Code</span>
-                      <span aria-hidden="true">↗</span>
+                      GitHub ↗
                     </a>
                   ) : null}
 
@@ -428,11 +264,9 @@ export function ProjectsShowcase({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.cardLinkIcon}
-                      aria-label={`${project.title} Live Demo`}
+                      className={styles.secondaryAction}
                     >
-                      <span>Demo</span>
-                      <span aria-hidden="true">↗</span>
+                      Live Demo ↗
                     </a>
                   ) : null}
                 </div>
@@ -442,18 +276,9 @@ export function ProjectsShowcase({
         </div>
       ) : null}
 
-      {/* Engineering Philosophy Disclosure */}
-      <aside
-        className={styles.disclosureBox}
-        aria-label={developmentNote.heading}
-      >
-        <div className={styles.disclosureLeft}>
-          <span className={styles.disclosureIcon}>🛡️</span>
-          <div>
-            <span className={styles.disclosureTitle}>{developmentNote.heading}</span>
-            <p className={styles.disclosureCopy}>{developmentNote.summary}</p>
-          </div>
-        </div>
+      <aside className={styles.disclosureBox} aria-label={developmentNote.heading}>
+        <span className={styles.disclosureLabel}>{developmentNote.heading}</span>
+        <p className={styles.disclosureCopy}>{developmentNote.summary}</p>
       </aside>
     </>
   );
@@ -461,63 +286,42 @@ export function ProjectsShowcase({
   if (embedded) {
     return (
       <div className={styles.embeddedAppRoot}>
-        <div className={styles.osToolbar}>
-          <div className={styles.osToolbarLeft}>
-            <HeadingTag id="projects-page-heading" className={styles.osHeading}>
-              {intro.heading}
-            </HeadingTag>
-            <span className={styles.osCountPill}>
-              {`${filteredProjects.length} ${filteredProjects.length === 1 ? 'project' : 'projects'}`}
-            </span>
-          </div>
+        <div className={styles.embeddedToolbar}>
+          <HeadingTag id="projects-page-heading" className={styles.embeddedHeading}>
+            {intro.heading}
+          </HeadingTag>
           {searchBar}
         </div>
-
-        <div className={styles.portfolioProjectsStream}>
-          {projectsStream}
-        </div>
+        <div className={styles.projectsStream}>{projectsStream}</div>
       </div>
     );
   }
 
   return (
     <div>
-      {/* Modern Page Header */}
       <section
         className={styles.headerSection}
         aria-labelledby="projects-page-heading"
       >
         <Container>
           <div className={styles.headerStack}>
-            <div className={styles.headerTopRow}>
-              <span className={styles.eyebrowTag}>
-                <span className={styles.eyebrowSparkle} aria-hidden="true">
-                  ✨
-                </span>
-                <span>Production Systems &amp; Engineering Builds</span>
-              </span>
-              <span className={styles.pathMeta}>
-                <span className={styles.linuxDot} aria-hidden="true" />
-                <span>{intro.pathLabel}</span>
-              </span>
-            </div>
-
+            <span className={styles.eyebrow}>{intro.eyebrow}</span>
             <HeadingTag id="projects-page-heading" className={styles.pageHeading}>
-              Projects &amp; Case Studies
+              My <em>Projects</em>
             </HeadingTag>
-            <p className={styles.subtitleCopy}>
-              Personal software projects, backend architectures, and collaborative applications built
-              with FastAPI, React 19, and PostgreSQL.
-            </p>
+            <p className={styles.subtitleCopy}>{intro.subtitle}</p>
           </div>
         </Container>
       </section>
 
-      {/* Filter Toolbar + Projects Grid */}
-      <section className={styles.routeLedgerSection} aria-label="Projects directory">
+      <section className={styles.directorySection} aria-label="Projects directory">
         <Container>
-          <div className={styles.portfolioFilterRow}>
-            <div className={styles.horizontalFilterPills} role="group" aria-label="Filter projects by category">
+          <div className={styles.filterToolbar}>
+            <div
+              className={styles.filterPills}
+              role="group"
+              aria-label="Filter projects by category"
+            >
               {PROJECT_FILTER_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
                 return (
@@ -527,13 +331,15 @@ export function ProjectsShowcase({
                     aria-pressed={isActive}
                     className={
                       isActive
-                        ? `${styles.filterPillBtn} ${styles.filterPillActive}`
-                        : styles.filterPillBtn
+                        ? `${styles.filterBtn} ${styles.filterBtnActive}`
+                        : styles.filterBtn
                     }
                     onClick={() => setActiveCategory(category)}
                   >
                     <span>{CATEGORY_SHORT_LABELS[category]}</span>
-                    <span className={styles.filterPillCount}>{countForCategory(category)}</span>
+                    <span className={styles.filterCount}>
+                      {countForCategory(category)}
+                    </span>
                   </button>
                 );
               })}
@@ -541,9 +347,7 @@ export function ProjectsShowcase({
             {searchBar}
           </div>
 
-          <div className={styles.portfolioProjectsStream}>
-            {projectsStream}
-          </div>
+          <div className={styles.projectsStream}>{projectsStream}</div>
         </Container>
       </section>
     </div>
