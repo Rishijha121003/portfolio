@@ -1,34 +1,26 @@
-# Rishi Jha — Developer Portfolio & RISHI OS
+# Rishi Jha — Developer Portfolio
 
-An interactive developer portfolio and browser-based desktop operating system built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **CSS Modules**.
+A clean, minimal editorial developer portfolio built with **Next.js 16 (App Router, Turbopack)**, **React 19**, **TypeScript**, and **CSS Modules**.
 
-Designed and engineered with a dual-experience architecture: a modern editorial web portfolio paired with **RISHI OS** — a Unix-inspired virtual desktop environment with window management, virtual filesystem, and an interactive terminal.
+Designed around a **Blue-Lavender Minimal Editorial** visual system featuring *Playfair Display* serif headings, *Inter* body copy, *JetBrains Mono* technical labels, subtle geometric edge accents, and full Light/Dark mode support.
 
 ---
 
-## ⚡ Dual Experience Architecture
+## ✨ Key Features & Sections
 
-### 1. Modern Web Portfolio
-- **Cinematic Dark Theme**: Custom cyber-slate palette (`#071426`, `#0B0E14`) with glassmorphic cards and crisp typography (*Barlow Condensed*, *Inter*, *JetBrains Mono*).
-- **Interactive Particle Canvas**: Real-time interactive point-cloud hero canvas.
-- **Project Case Studies**: Comprehensive breakdowns for:
-  - **DormiQ** *(formerly SmartHostel AI)*: Modern hostel room allocation, resident dossiers, and administrative dashboard.
-  - **LifeOS**: Personal productivity system with deterministic daily planning (React 18, TypeScript, FastAPI, SQLAlchemy 2.0, PostgreSQL/SQLite).
-  - **AssignFlow**: Assignment management and automated submission tracker.
-  - **Finora**: Personal finance & multi-period cash flow monitor.
-- **Skills & Journey Ledgers**: Structured technical competencies, engineering journey milestones, and direct contact channels.
-
-### 2. RISHI OS (Desktop Environment)
-- **Bidirectional Boot Transition**: Smooth 800ms boot sequence featuring the official RJ monogram with midnight blue glowing stages.
-- **Window Management System**: Multi-window environment with drag, resize, maximize/restore, minimize, and z-index active window focus.
-- **Virtual File System (VFS)**: Hierarchical directory tree (`/home/rishi`) with dedicated inspectors for text, markdown, project dossiers, and desktop shortcuts (`Resume.md`).
-- **Interactive Terminal Shell**:
-  - `resume`: Formatted developer CV summary and contact shortcuts.
-  - `cmatrix`: Real-time streaming green cyber digital rain canvas.
-  - `sudo hire`: Recruiter easter egg automatically launching the Contact composer.
-  - `theme <name>`: Live on-the-fly desktop wallpaper switcher (`minimal-grid`, `deep-space`, `sage-aurora`, etc.).
-  - `neofetch`, `ls -la`, `cat`, `pwd`, `tree`, `whoami`, `help`, `history`.
-- **Top System Panel & Dock**: Real-time system clock, workspace switcher, application launcher, and battery/network indicators.
+- **Fixed Frosted-Glass Navigation (`TopEdgeBar`)**: Sticky/fixed floating pill navbar with smooth anchor scrolling (`/#home`, `/#about`, `/#skills`, `/#projects`, `/#journey`, `/#contact`), `IntersectionObserver` scroll-spy highlighting, responsive mobile drawer, and Light/Dark `ThemeToggle`.
+- **Hero (`#home`)**: Editorial introduction for a B.Tech Computer Science undergraduate focused on Python, FastAPI, and full-stack web development, paired with an arched portrait frame, primary CTAs, and outlined GitHub/LinkedIn links.
+- **About (`#about`)**: Two-column `WHO I AM?` introduction with an arched portrait on the left and concise personal overview on the right.
+- **Skills & Technologies (`#skills`)**: Editorial category rows covering `Languages`, `Backend`, `Frontend`, `Databases`, and `Tools`.
+- **Selected Projects (`#projects`)**: Interactive showcase featuring a left spotlight card, a 3-card circular right queue, and bidirectional promote/demote controls (`↑`, `⏸`/`▶`, `↓`) linking directly to project dossiers:
+  - **DormiQ** (`/projects/dormiq`) — Hostel Management System (Group Project)
+  - **AssignFlow** (`/projects/assignflow`) — Assignment Lifecycle Management
+  - **Finora** (`/projects/finora`) — Personal Finance Management
+  - **Grively** (`/projects/complaint-management-system`) — Full-Stack Application
+  - **Blog Project** (`/projects/blog-project`) — Full-Stack Web Application
+- **Magazine Dossier Project Pages (`/projects/dormiq` & `/projects/[slug]`)**: Technical specification strip (`TECH STACK`, `PROJECT TYPE / SCOPE`, `STATUS`), 12-column media + numbered editorial rows, `← Back to Selected Projects` link, and sequential `NEXT PROJECT →` navigation (`/projects` redirects directly to `/#projects`).
+- **Education (`#journey`)**: Interactive two-step chronological academic progression (`Diploma in Computer Science Engineering` → `B.Tech in Computer Science & Engineering`) with a hover-activated horizontal spotlight bar.
+- **Contact (`#contact`) & Dedicated Inner Pages**: Direct Email, GitHub, and LinkedIn cards alongside `/about`, `/skills`, `/journey`, and `/contact`.
 
 ---
 
@@ -38,11 +30,11 @@ Designed and engineered with a dual-experience architecture: a modern editorial 
 |---|---|
 | **Framework** | [Next.js 16](https://nextjs.org/) (App Router, Turbopack) |
 | **UI Library** | [React 19](https://react.dev/) |
-| **Language** | [TypeScript 5](https://www.typescriptlang.org/) (Strict Mode) |
-| **Styling** | Native CSS Modules + Custom Design Tokens + Glassmorphism |
-| **Identity & Branding** | Custom Vector Monograms (`RJ` Standalone & Orbit Crests) |
-| **Architecture** | 100% Static Pre-rendering (SSG, 17/17 routes pre-rendered) |
-| **Linting & Quality** | ESLint 9 + TypeScript Compiler (`tsc --noEmit`) |
+| **Language** | [TypeScript](https://www.typescriptlang.org/) (Strict Mode) |
+| **Styling** | CSS Modules + Custom CSS Design Tokens (Light & Dark themes) |
+| **Typography** | `Playfair Display`, `Inter`, `JetBrains Mono` via `next/font/google` |
+| **Architecture** | Static Pre-rendering & SSG (`16/16` routes built) |
+| **Linting & Typecheck** | ESLint 9 + `tsc --noEmit` |
 
 ---
 
@@ -50,35 +42,32 @@ Designed and engineered with a dual-experience architecture: a modern editorial 
 
 ```text
 .
-├── public/                     # Static media, custom RJ SVG icons, and imagery
-│   ├── images/                 # Optimized project previews and brand assets
-│   ├── favicon.ico
-│   └── icon.svg                # Official RJ monogram favicon
+├── public/
+│   ├── images/                 # Project previews, portraits, and RJ SVG brand assets
+│   └── icon.svg                # Official RJ monogram icon
 ├── src/
-│   ├── app/                    # Next.js App Router static pages
-│   │   ├── about/              # Editorial bio & background
-│   │   ├── contact/            # Direct contact composer
-│   │   ├── journey/            # Timeline & milestones
-│   │   ├── projects/           # Projects showcase & [slug] case studies
-│   │   ├── skills/             # Technical competencies manifest
-│   │   ├── icon.svg            # Dynamic metadata icon route
-│   │   ├── layout.tsx          # Root shell layout & fonts
-│   │   └── page.tsx            # Main landing view
+│   ├── app/                    # Next.js App Router pages & metadata
+│   │   ├── about/              # Dedicated About page
+│   │   ├── contact/            # Dedicated Contact page
+│   │   ├── journey/            # Full Journey timeline page
+│   │   ├── projects/           # Redirects /projects -> /#projects + [slug] & dormiq dossiers
+│   │   ├── skills/             # Dedicated Skills manifest page
+│   │   ├── globals.css         # Theme tokens, typography, and global utilities
+│   │   ├── layout.tsx          # Root layout, Google Fonts, and AppShell
+│   │   └── page.tsx            # Main landing page (#home -> #contact)
 │   ├── components/
-│   │   ├── home/               # Hero, particle portrait, and sections
-│   │   ├── layout/             # TopEdgeBar, AppShell, Footer, Nav
-│   │   ├── os/                 # RISHI OS Window Manager, Dock, & VFS
-│   │   │   ├── apps/           # Terminal, FileManager, Projects, Contact
-│   │   │   ├── DesktopContext  # Window manager & OS state provider
-│   │   │   └── OsBootTransition# Bidirectional boot overlay
-│   │   ├── portfolio/          # Case studies & skill grids
-│   │   └── ui/                 # Reusable buttons, monograms, badges
-│   ├── data/                   # Structured portfolio content & virtual filesystem
-│   │   ├── content/            # Verified project records & technical details
-│   │   └── rishiOs.ts          # VFS tree, OS shortcuts, wallpapers, and shell commands
-│   └── types/                  # Strict TypeScript contracts & schemas
-├── next.config.ts              # Next.js build & Turbopack configuration
-├── tsconfig.json               # TypeScript compiler config
+│   │   ├── about/              # Editorial About page component
+│   │   ├── home/               # HomeHero, HomeAbout, HomeTechnologies, HomeProjects, HomeEducation, HomeConnect
+│   │   ├── layout/             # TopEdgeBar, ThemeToggle, AppShell, SiteFooter
+│   │   ├── portfolio/          # DormiqCaseStudy, JourneyLedger, SkillsManifest, ContactChannels
+│   │   ├── projects/           # ProjectDetailView & ProjectsShowcase
+│   │   └── ui/                 # Container, EditorialAccent, EditorialIcons, RjMonogram
+│   ├── data/
+│   │   ├── content/            # Verified about, contact, journey, projects, skills, and shared assets
+│   │   └── portfolio.ts        # Aggregated portfolio data exports & lookup helpers
+│   └── types/                  # TypeScript interfaces and route slug types
+├── next.config.ts
+├── tsconfig.json
 └── package.json
 ```
 
@@ -103,9 +92,9 @@ npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Building for Production
+### Lint, Typecheck & Production Build
 ```bash
-npm run build
+npx tsc --noEmit && npm run lint && npm run build
 npm start
 ```
 
@@ -115,4 +104,6 @@ npm start
 
 **Rishi Jha**  
 - **GitHub**: [@Rishijha121003](https://github.com/Rishijha121003)  
-- **Role**: Software Developer (Python, TypeScript, FastAPI, Next.js, PostgreSQL)
+- **LinkedIn**: [linkedin.com/in/rishijha121003](https://www.linkedin.com/in/rishijha121003/)  
+- **Email**: `rishijha130@gmail.com`  
+- **Focus**: Backend & Full-Stack Development (Python, FastAPI, PostgreSQL, TypeScript, Next.js)
