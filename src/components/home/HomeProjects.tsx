@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Image from 'next/image';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
+import { SectionEdgeAccent } from '@/components/ui/EditorialAccent';
 import { ArrowRightIcon } from '@/components/ui/EditorialIcons';
 import { PROJECT_RECORDS } from '@/data/portfolio';
 import type { ProjectRecord } from '@/types/portfolio';
@@ -24,6 +25,7 @@ function ProjectVisual({
           alt={project.image.alt}
           width={project.image.width}
           height={project.image.height}
+          loading="eager"
           sizes={compact ? '110px' : '(max-width: 900px) 100vw, 340px'}
           className={styles.mediaImg}
         />
@@ -52,46 +54,60 @@ function ProjectVisual({
 export function HomeProjects() {
   const projects = PROJECT_RECORDS;
   const [activeIndex, setActiveIndex] = useState(0);
+  const directionRef = useRef<'promote' | 'demote'>('promote');
   const [isPaused, setIsPaused] = useState(false);
-
+  const isAnimatingRef = useRef(false);
+  const lockTimerRef = useRef<number | null>(null);
+  const hasMountedRef = useRef(false);
   const featuredCardRef = useRef<HTMLDivElement | null>(null);
-  const stackCardRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const pendingFlipRectRef = useRef<DOMRect | null>(null);
-  const transitionDirRef = useRef<'next' | 'prev' | 'select'>('next');
+  const stackCardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeProject = projects[activeIndex] ?? projects[0]!;
 
-  // Show the next 3 projects in the right-hand stack
-  const stackProjects = Array.from({ length: Math.min(3, projects.length - 1) }, (_, i) => {
-    const idx = (activeIndex + 1 + i) % projects.length;
-    return { project: projects[idx]!, index: idx };
-  });
+  // Exact circular queue order: Top (offset 1), Middle (offset 2), Bottom (offset 3)
+  const stackProjects = [1, 2, 3]
+    .filter((offset) => offset < projects.length)
+    .map((offset) => {
+      const idx = (activeIndex + offset) % projects.length;
+      return { project: projects[idx]!, index: idx };
+    });
 
-  const selectProject = useCallback(
-    (nextIndex: number, dir: 'next' | 'prev' | 'select', sourceSlug?: string) => {
-      const sourceEl = sourceSlug ? stackCardRefs.current[sourceSlug] : null;
-      if (sourceEl && sourceEl.isConnected) {
-        pendingFlipRectRef.current = sourceEl.getBoundingClientRect();
-      } else {
-        pendingFlipRectRef.current = null;
+  useEffect(() => {
+    return () => {
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
       }
-      transitionDirRef.current = dir;
+    };
+  }, []);
+
+  const triggerTransition = useCallback(
+    (nextIndex: number, dir: 'promote' | 'demote') => {
+      if (isAnimatingRef.current) return;
+      isAnimatingRef.current = true;
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+      }
+      lockTimerRef.current = window.setTimeout(() => {
+        isAnimatingRef.current = false;
+      }, 550);
+
+      directionRef.current = dir;
       setActiveIndex((nextIndex + projects.length) % projects.length);
     },
     [projects.length]
   );
 
-  const handleNext = useCallback(() => {
-    const nextIdx = (activeIndex + 1) % projects.length;
-    selectProject(nextIdx, 'next', projects[nextIdx]?.slug);
-  }, [activeIndex, projects, selectProject]);
+  // Upper Arrow (↑): Promote top right queue card into main left expanded stage
+  const handlePromote = useCallback(() => {
+    triggerTransition(activeIndex + 1, 'promote');
+  }, [activeIndex, triggerTransition]);
 
-  const handlePrev = useCallback(() => {
-    const prevIdx = (activeIndex - 1 + projects.length) % projects.length;
-    selectProject(prevIdx, 'prev');
-  }, [activeIndex, projects.length, selectProject]);
+  // Bottom Arrow (↓): Demote main left expanded card back into top of right queue
+  const handleDemote = useCallback(() => {
+    triggerTransition(activeIndex - 1, 'demote');
+  }, [activeIndex, triggerTransition]);
 
-  // Auto-advance every 5.5s when not paused
+  // Auto-advance every 5.5s when not paused; resets cleanly on manual navigation
   useEffect(() => {
     if (isPaused) return;
     if (
@@ -102,92 +118,95 @@ export function HomeProjects() {
     }
 
     const timer = window.setInterval(() => {
-      handleNext();
+      directionRef.current = 'promote';
+      setActiveIndex((prev) => (prev + 1) % projects.length);
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, handleNext]);
+  }, [isPaused, activeIndex, projects.length]);
 
-  // FLIP morph + directional stack animation when active project changes
+  // Animate permanently-mounted card containers without remount flashing
   useLayoutEffect(() => {
-    const el = featuredCardRef.current;
-    if (!el) return;
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      pendingFlipRectRef.current = null;
       return;
     }
 
-    const fromRect = pendingFlipRectRef.current;
-    pendingFlipRectRef.current = null;
+    const dir = directionRef.current;
+    const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const duration = 550;
 
-    if (typeof el.getAnimations === 'function') {
-      el.getAnimations().forEach((anim) => anim.cancel());
-    }
-
-    if (fromRect && typeof el.animate === 'function') {
-      const toRect = el.getBoundingClientRect();
-      const dx = fromRect.left - toRect.left;
-      const dy = fromRect.top - toRect.top;
-      const sx = fromRect.width / Math.max(toRect.width, 1);
-      const sy = fromRect.height / Math.max(toRect.height, 1);
-
-      el.animate(
-        [
-          {
-            transformOrigin: 'top left',
-            transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`,
-            opacity: 0.72,
-          },
-          {
-            transformOrigin: 'top left',
-            transform: 'translate(0px, 0px) scale(1, 1)',
-            opacity: 1,
-          },
-        ],
-        {
-          duration: 480,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        }
-      );
-    } else if (typeof el.animate === 'function') {
-      const offsetY = transitionDirRef.current === 'prev' ? -28 : 28;
-      el.animate(
-        [
-          { opacity: 0.35, transform: `translateY(${offsetY}px) scale(0.97)` },
-          { opacity: 1, transform: 'translateY(0px) scale(1)' },
-        ],
-        {
-          duration: 420,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        }
-      );
-    }
-
-    // Staggered directional slide on the right stack cards
-    const stackOffset = transitionDirRef.current === 'prev' ? -20 : 20;
-    stackProjects.forEach(({ project }, idx) => {
-      const cardEl = stackCardRefs.current[project.slug];
-      if (!cardEl || typeof cardEl.animate !== 'function') return;
-      if (typeof cardEl.getAnimations === 'function') {
-        cardEl.getAnimations().forEach((anim) => anim.cancel());
+    const mainEl = featuredCardRef.current;
+    if (mainEl && typeof mainEl.animate === 'function') {
+      mainEl.getAnimations?.().forEach((a) => a.cancel());
+      if (dir === 'promote') {
+        mainEl.animate(
+          [
+            {
+              opacity: 0.75,
+              transform: 'translate3d(42px, -12px, 0) scale(0.94)',
+            },
+            {
+              opacity: 1,
+              transform: 'translate3d(0, 0, 0) scale(1)',
+            },
+          ],
+          { duration, easing, fill: 'both' }
+        );
+      } else {
+        mainEl.animate(
+          [
+            {
+              opacity: 0.8,
+              transform: 'translate3d(0, 14px, 0)',
+            },
+            {
+              opacity: 1,
+              transform: 'translate3d(0, 0, 0)',
+            },
+          ],
+          { duration, easing, fill: 'both' }
+        );
       }
-      cardEl.animate(
-        [
-          { opacity: 0.45, transform: `translateY(${stackOffset}px)` },
-          { opacity: 1, transform: 'translateY(0px)' },
-        ],
-        {
-          duration: 360,
-          delay: idx * 45,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          fill: 'backwards',
-        }
-      );
+    }
+
+    stackCardRefs.current.forEach((cardEl, idx) => {
+      if (!cardEl || typeof cardEl.animate !== 'function') return;
+      cardEl.getAnimations?.().forEach((a) => a.cancel());
+
+      if (dir === 'promote') {
+        cardEl.animate(
+          [
+            { transform: 'translate3d(0, 22px, 0)' },
+            { transform: 'translate3d(0, 0, 0)' },
+          ],
+          { duration, easing, fill: 'both' }
+        );
+      } else if (idx === 0) {
+        cardEl.animate(
+          [
+            { transform: 'translate3d(-44px, 10px, 0) scale(1.06)' },
+            { transform: 'translate3d(0, 0, 0) scale(1)' },
+          ],
+          { duration, easing, fill: 'both' }
+        );
+      } else {
+        cardEl.animate(
+          [
+            { transform: 'translate3d(0, -22px, 0)' },
+            { transform: 'translate3d(0, 0, 0)' },
+          ],
+          { duration, easing, fill: 'both' }
+        );
+      }
     });
-  }, [activeIndex, stackProjects]);
+  }, [activeIndex]);
 
   return (
     <section
@@ -195,24 +214,23 @@ export function HomeProjects() {
       className={styles.section}
       aria-labelledby="home-projects-heading"
     >
+      <SectionEdgeAccent side="left" />
       <Container>
         <div className={styles.headerRow}>
           <div>
-            <p className={styles.eyebrow}>Selected Work</p>
+            <div className={styles.eyebrowGroup}>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <p className={styles.eyebrow}>SELECTED WORK</p>
+            </div>
             <h2 id="home-projects-heading" className={styles.heading}>
-              Selected <em>Projects</em>
+              Selected <span className={styles.headingItalic}>Projects</span>
             </h2>
           </div>
-
-          <Link href="/projects" className={styles.viewAllLink}>
-            <span>View All Projects</span>
-            <ArrowRightIcon size={15} />
-          </Link>
         </div>
 
         <div className={styles.showcaseFrame}>
           <div className={styles.showcaseMain}>
-            {/* Left Featured Project Slot */}
+            {/* Left Featured Project Slot (permanently mounted) */}
             <div ref={featuredCardRef} className={styles.featuredCard}>
               <div className={styles.featuredContent}>
                 <span className={styles.featuredCategory}>
@@ -240,17 +258,18 @@ export function HomeProjects() {
               <ProjectVisual project={activeProject} />
             </div>
 
-            {/* Right Interactive Stack */}
+            {/* Right Interactive Stack (3 permanently mounted queue slots) */}
             <div className={styles.rightStack} role="list" aria-label="More projects">
-              {stackProjects.map(({ project }) => (
-                <Link
-                  key={project.id}
+              {stackProjects.map(({ project, index }, stackPos) => (
+                <button
+                  key={stackPos}
                   ref={(el) => {
-                    stackCardRefs.current[project.slug] = el;
+                    stackCardRefs.current[stackPos] = el;
                   }}
-                  href={project.detailRoute}
+                  type="button"
+                  onClick={() => triggerTransition(index, 'promote')}
                   className={styles.stackCard}
-                  aria-label={`${project.title} — View Project`}
+                  aria-label={`Promote ${project.title} to spotlight`}
                 >
                   <div className={styles.stackText}>
                     <div className={styles.stackTop}>
@@ -270,7 +289,7 @@ export function HomeProjects() {
                     </span>
                     <ProjectVisual project={project} compact />
                   </div>
-                </Link>
+                </button>
               ))}
             </div>
 
@@ -279,9 +298,9 @@ export function HomeProjects() {
               <button
                 type="button"
                 className={styles.railBtn}
-                onClick={handlePrev}
-                aria-label="Previous project"
-                title="Previous project"
+                onClick={handlePromote}
+                aria-label="Promote next project from queue"
+                title="Promote next project"
               >
                 ↑
               </button>
@@ -298,19 +317,14 @@ export function HomeProjects() {
               <button
                 type="button"
                 className={styles.railBtn}
-                onClick={handleNext}
-                aria-label="Next project"
-                title="Next project"
+                onClick={handleDemote}
+                aria-label="Demote current project back to queue"
+                title="Demote to queue"
               >
                 ↓
               </button>
             </div>
           </div>
-
-          <Link href="/projects" className={styles.exploreBar}>
-            <span>Explore all {projects.length} projects</span>
-            <ArrowRightIcon size={15} />
-          </Link>
         </div>
       </Container>
     </section>

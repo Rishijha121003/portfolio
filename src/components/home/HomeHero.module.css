@@ -163,22 +163,55 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .profileLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 36px;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  transition: color var(--transition-fast);
+  color: #1E293B;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .profileLink:hover {
-  color: var(--accent);
+  border-color: rgba(47, 82, 130, 0.4);
+  background-color: #FFFFFF;
+}
+
+.profileIcon {
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.profileLink:hover .profileIcon {
+  color: #2F5282;
+}
+
+:global([data-theme="dark"]) .profileLink {
+  background-color: rgba(15, 23, 42, 0.6);
+  color: #E2E8F0;
+  border-color: #1E293B;
+}
+
+:global([data-theme="dark"]) .profileLink:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  background-color: rgba(30, 41, 59, 0.8);
+}
+
+:global([data-theme="dark"]) .profileLink:hover .profileIcon {
+  color: #60A5FA;
 }
 
 .mediaCol {

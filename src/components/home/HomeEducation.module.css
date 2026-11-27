@@ -1,21 +1,36 @@
+/* Journey & Education — Fixed 4-Column Stepper + Dedicated Horizontal Spotlight Bar */
+
 .section {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-canvas);
   padding-block: var(--section-space);
   scroll-margin-top: 6rem;
 }
 
-.splitLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  align-items: start;
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
-.headerCol {
+/* Top Editorial Header Row */
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.headerText {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.85rem;
+  gap: 0.65rem;
+  max-width: 44rem;
 }
 
 .eyebrowGroup {
@@ -23,39 +38,47 @@
   align-items: center;
   gap: 0.85rem;
   width: 100%;
-  max-width: 20rem;
+  max-width: 24rem;
+  margin-bottom: 0.25rem;
 }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: clamp(0.75rem, 1.4vw, 0.875rem);
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #5C6F8B;
   white-space: nowrap;
 }
 
 .eyebrowLine {
   height: 1px;
-  flex: 1;
-  background-color: var(--border-strong);
+  width: 4rem;
+  background-color: rgba(47, 82, 130, 0.25);
+  flex-shrink: 0;
 }
 
 .heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
-  font-weight: 400;
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.12;
-  color: var(--text-primary);
+  line-height: 1.1;
+  color: #111827;
+}
+
+.headingItalic {
+  font-style: italic;
+  font-weight: 400;
+  color: #1E293B;
 }
 
 .intro {
-  font-size: 0.9375rem;
+  font-size: 0.96875rem;
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 34ch;
+  max-width: 58ch;
 }
 
 .journeyLink {
@@ -64,7 +87,6 @@
   gap: 0.45rem;
   min-height: 40px;
   padding: 0.5rem 1rem;
-  margin-top: 0.25rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
@@ -75,124 +97,428 @@
 }
 
 .journeyLink:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #2F5282;
+  color: #2F5282;
 }
 
-/* Vertical Editorial Timeline */
-.timeline {
-  list-style: none;
-  margin: 0 0 0 0.5rem;
-  padding: 0 0 0 2rem;
-  border-left: 1px solid var(--border-strong);
+/* Desktop Fixed 2-Column Stepper */
+.desktopInteractiveZone {
+  position: relative;
+  max-width: 56rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.trackBg {
+  position: absolute;
+  top: 21px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background-color: rgba(47, 82, 130, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.trackFill {
+  height: 100%;
+  background-color: #2F5282;
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desktopGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.stepColumn {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  align-items: stretch;
 }
 
-.timelineItem {
-  position: relative;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
+.nodeSlot {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.nodeBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #2F5282;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(47, 82, 130, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease-out,
+    border-color 250ms ease-out,
+    color 250ms ease-out,
+    box-shadow 250ms ease-out;
+}
+
+.nodeActive {
+  background-color: #2F5282;
+  border-color: #2F5282;
+  color: #FFFFFF;
+  box-shadow:
+    0 0 0 6px rgba(47, 82, 130, 0.14),
+    0 0 18px rgba(47, 82, 130, 0.25);
+}
+
+/* Fixed-Width Column Card */
+.columnCard {
+  flex: 1;
+  padding: 0.85rem 0.9rem 0.5rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  opacity: 0.9;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  cursor: pointer;
+  transition:
+    transform 250ms ease-out,
+    opacity 250ms ease-out,
+    border-color 250ms ease-out,
+    background-color 250ms ease-out;
 }
 
-.timelineItem:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+.columnCardHovered {
+  transform: translateY(-4px);
+  border-color: rgba(47, 82, 130, 0.28);
+  background-color: rgba(255, 255, 255, 0.65);
+  opacity: 1;
 }
 
-.timelineDot {
-  position: absolute;
-  left: calc(-2rem - 5.5px);
-  top: 0.35rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--bg-canvas);
+.columnCardDimmed {
+  opacity: 0.55;
 }
 
-.entryTop {
+.cardTopRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 
-.metaLeft {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
+.milestoneIndex {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #5C6F8B;
+  transition: color 250ms ease-out;
 }
 
-.indexNum {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
+.milestoneIndexActive {
+  color: #2F5282;
 }
 
-.kindBadge {
-  font-family: var(--font-mono);
-  font-size: 0.725rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
+.durationPill {
   padding: 0.2rem 0.6rem;
   border-radius: 9999px;
-}
-
-.kindAchievement {
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  border-color: rgba(36, 99, 235, 0.22);
-}
-
-.period {
+  background-color: #EFF5FF;
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #5C6F8B;
+  white-space: nowrap;
+  transition:
+    background-color 250ms ease-out,
+    border-color 250ms ease-out,
+    color 250ms ease-out;
 }
 
-.title {
+.durationPillActive {
+  background-color: #DCE8FC;
+  border-color: transparent;
+  color: #2F5282;
+}
+
+.milestoneTitle {
   font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 400;
-  color: var(--text-primary);
+  font-size: 1.1875rem;
+  font-weight: 700;
   line-height: 1.25;
-  margin-top: 0.15rem;
+  color: #111827;
+  transition: color 250ms ease-out;
+}
+
+.milestoneTitleActive {
+  color: #2F5282;
 }
 
 .institution {
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--text-secondary);
+  transition: color 250ms ease-out;
 }
 
-.detail {
+.institutionActive {
+  color: #2F5282;
+}
+
+.downIndicator {
+  align-self: center;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  width: 1.5px;
+  height: 16px;
+  background-color: transparent;
+  transition: background-color 250ms ease-out;
+}
+
+.downIndicatorVisible {
+  background-color: #2F5282;
+}
+
+/* Dedicated Full-Width Horizontal Spotlight Stage */
+.spotlightWrap {
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    grid-template-rows 300ms ease-out,
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+.spotlightWrapOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spotlightInner {
+  overflow: hidden;
+}
+
+.spotlightBar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(47, 82, 130, 0.3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.spotlightLeft {
+  width: 33.333%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.spotlightIndex {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2F5282;
+}
+
+.spotlightMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.categoryLabel {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5C6F8B;
+}
+
+.spotlightRight {
+  width: 66.667%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spotlightTitle {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.spotlightInstitution {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2F5282;
+}
+
+.spotlightDetail {
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 60ch;
 }
 
-@media (max-width: 860px) {
-  .splitLayout {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
+/* Mobile Vertical Stepper */
+.mobileStepper {
+  display: none;
+  flex-direction: column;
+}
+
+.mobileStepRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.mobileAxisCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mobileLine {
+  flex: 1;
+  width: 2px;
+  min-height: 1.25rem;
+  background-color: rgba(47, 82, 130, 0.15);
+  margin-block: 0.35rem;
+}
+
+.mobileLineFilled {
+  background-color: #2F5282;
+}
+
+.mobileContentCol {
+  padding-bottom: 1.25rem;
+}
+
+.mobileCardBtn {
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease-out,
+    border-color 250ms ease-out,
+    box-shadow 250ms ease-out,
+    padding 250ms ease-out;
+}
+
+.mobileCardBtnOpen {
+  padding: 1rem 1.15rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(47, 82, 130, 0.35);
+  box-shadow: 0 8px 20px -8px rgba(47, 82, 130, 0.14);
+}
+
+@media (max-width: 767px) {
+  .desktopInteractiveZone {
+    display: none;
   }
 
-  .timeline {
-    margin-left: 0.35rem;
-    padding-left: 1.5rem;
+  .mobileStepper {
+    display: flex;
   }
+}
 
-  .timelineDot {
-    left: calc(-1.5rem - 5.5px);
-  }
+/* Dark Mode Compatibility */
+:global([data-theme="dark"]) .eyebrow,
+:global([data-theme="dark"]) .categoryLabel,
+:global([data-theme="dark"]) .milestoneIndex {
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .heading,
+:global([data-theme="dark"]) .milestoneTitle,
+:global([data-theme="dark"]) .spotlightTitle {
+  color: var(--text-primary);
+}
+
+:global([data-theme="dark"]) .headingItalic,
+:global([data-theme="dark"]) .milestoneIndexActive,
+:global([data-theme="dark"]) .milestoneTitleActive,
+:global([data-theme="dark"]) .institutionActive,
+:global([data-theme="dark"]) .spotlightIndex,
+:global([data-theme="dark"]) .spotlightInstitution {
+  color: var(--accent);
+}
+
+:global([data-theme="dark"]) .nodeBtn {
+  background-color: var(--bg-surface);
+  color: var(--accent);
+  border-color: rgba(96, 148, 255, 0.3);
+}
+
+:global([data-theme="dark"]) .nodeActive {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #0D1322;
+  box-shadow:
+    0 0 0 6px rgba(96, 148, 255, 0.16),
+    0 0 18px rgba(96, 148, 255, 0.25);
+}
+
+:global([data-theme="dark"]) .trackBg,
+:global([data-theme="dark"]) .mobileLine {
+  background-color: rgba(96, 148, 255, 0.18);
+}
+
+:global([data-theme="dark"]) .trackFill,
+:global([data-theme="dark"]) .downIndicatorVisible,
+:global([data-theme="dark"]) .mobileLineFilled {
+  background-color: var(--accent);
+}
+
+:global([data-theme="dark"]) .columnCardHovered {
+  background-color: rgba(24, 34, 58, 0.65);
+  border-color: rgba(96, 148, 255, 0.35);
+}
+
+:global([data-theme="dark"]) .spotlightBar,
+:global([data-theme="dark"]) .mobileCardBtnOpen {
+  background-color: rgba(14, 23, 38, 0.8);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+:global([data-theme="dark"]) .durationPill {
+  background-color: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+:global([data-theme="dark"]) .durationPillActive {
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }

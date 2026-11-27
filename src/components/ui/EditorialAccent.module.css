@@ -1,0 +1,75 @@
+.decorLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.circle {
+  position: absolute;
+  top: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background-color: rgba(201, 216, 255, 0.38);
+}
+
+.verticalRule {
+  position: absolute;
+  top: 4rem;
+  bottom: 4rem;
+  width: 1px;
+  background-color: var(--border-strong);
+}
+
+.sparkle {
+  position: absolute;
+  top: 4rem;
+  color: var(--text-primary);
+  opacity: 0.75;
+}
+
+/* Right-side placement (matches Hero) */
+.sideRight .circle {
+  right: -40px;
+}
+
+.sideRight .verticalRule {
+  right: 4.5%;
+}
+
+.sideRight .sparkle {
+  right: 7%;
+}
+
+/* Left-side mirrored placement */
+.sideLeft .circle {
+  left: -40px;
+}
+
+.sideLeft .verticalRule {
+  left: 4.5%;
+}
+
+.sideLeft .sparkle {
+  left: 7%;
+}
+
+:global([data-theme="dark"]) .circle {
+  background-color: rgba(36, 99, 235, 0.12);
+}
+
+:global([data-theme="dark"]) .verticalRule {
+  background-color: rgba(185, 199, 224, 0.18);
+}
+
+:global([data-theme="dark"]) .sparkle {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .verticalRule,
+  .sparkle {
+    display: none;
+  }
+}

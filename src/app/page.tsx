@@ -23,9 +23,9 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <HomeProjects />
-      <HomeTechnologies />
       <HomeAbout />
+      <HomeTechnologies />
+      <HomeProjects />
       <HomeEducation />
       <HomeConnect />
     </>

@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui/Container';
+import { SectionEdgeAccent } from '@/components/ui/EditorialAccent';
 import { PROJECT_RECORDS, SKILLS_PAGE_DATA } from '@/data/portfolio';
 import styles from './HomeTechnologies.module.css';
 
@@ -108,27 +109,13 @@ export function HomeTechnologies() {
       className={styles.section}
       aria-labelledby="home-skills-heading"
     >
-      {/* Decorative Background Geometry */}
-      <div className={styles.decorLayer} aria-hidden="true">
-        <span className={styles.circleTopRight} />
-        <span className={styles.circleBottomRight} />
-        <span className={styles.verticalRule} />
-        <svg
-          className={styles.sparkle}
-          viewBox="0 0 32 32"
-          width="32"
-          height="32"
-          fill="currentColor"
-        >
-          <path d="M16 0 C17.5 11.5 20.5 14.5 32 16 C20.5 17.5 17.5 20.5 16 32 C14.5 20.5 11.5 17.5 0 16 C11.5 14.5 14.5 11.5 16 0 Z" />
-        </svg>
-      </div>
+      <SectionEdgeAccent side="right" />
 
       <Container>
         <div className={styles.posterInner}>
           <div className={styles.topMetaRow}>
             <div className={styles.eyebrowGroup}>
-              <span className={styles.eyebrow}>TECHNOLOGIES</span>
+              <span className={styles.eyebrow}>TECHNICAL STACK</span>
               <span className={styles.eyebrowLine} aria-hidden="true" />
             </div>
             <span className={styles.sectionCounter}>01 / 06</span>
@@ -136,9 +123,8 @@ export function HomeTechnologies() {
 
           <header className={styles.header}>
             <h2 id="home-skills-heading" className={styles.heading}>
-              Skills &amp;
-              <br />
-              <span className={styles.headingAccent}>Technologies</span>
+              Skills{' '}
+              <span className={styles.headingAccent}>&amp; Technologies</span>
             </h2>
             <p className={styles.subtitle}>
               Tools and technologies I work with across projects and my learning

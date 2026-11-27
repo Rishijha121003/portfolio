@@ -32,7 +32,7 @@ export const VERIFIED_IMAGES = {
     src: '/images/cms-preview.jpg',
     width: 1200,
     height: 896,
-    alt: 'Complaint Management System ticket queue workflow visual',
+    alt: 'Grively ticket queue workflow visual',
   },
   blogPreview: {
     src: '/images/blog-preview.jpg',

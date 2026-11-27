@@ -198,11 +198,11 @@ export const PROJECT_RECORDS: readonly ProjectRecord[] = [
     fsDirName: 'ComplaintManagementSystem',
     route: '/projects/complaint-management-system',
     detailRoute: '/projects/complaint-management-system',
-    title: 'Complaint Management System',
+    title: 'Grively',
     shortDescription:
       'A completed college-assigned full-stack application structured with separate frontend and backend repositories and a microservices-based backend architecture.',
     overview:
-      'Built as a college project assignment, the Complaint Management System connects a separate frontend repository with a Java Spring Boot and PostgreSQL backend structured around microservices principles.',
+      'Built as a college project assignment, Grively connects a separate frontend repository with a Java Spring Boot and PostgreSQL backend structured around microservices principles.',
     problemOrPurpose:
       'Organizes complaint submission and status handling cleanly across decoupled frontend and backend services for an academic full-stack assignment.',
     category: 'Full-Stack Application',

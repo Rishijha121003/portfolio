@@ -53,9 +53,9 @@ export function HomeHero() {
             </p>
 
             <p className={styles.intro}>
-              B.Tech Computer Science student at Sandip University focused on
-              strengthening software fundamentals, relational databases, and API
-              development with Python, FastAPI, PostgreSQL, and REST APIs.
+              Computer Science undergraduate exploring how real-world web
+              systems work under the hood—from backend logic in Python and
+              FastAPI to clean frontend interfaces.
             </p>
 
             <div className={styles.ctaRow}>
@@ -76,7 +76,7 @@ export function HomeHero() {
                   rel="noreferrer"
                   className={styles.profileLink}
                 >
-                  <GitHubIcon size={15} />
+                  <GitHubIcon size={16} className={styles.profileIcon} />
                   <span>GitHub</span>
                 </a>
               ) : null}
@@ -88,7 +88,7 @@ export function HomeHero() {
                   rel="noreferrer"
                   className={styles.profileLink}
                 >
-                  <LinkedInIcon size={15} />
+                  <LinkedInIcon size={16} className={styles.profileIcon} />
                   <span>LinkedIn</span>
                 </a>
               ) : null}

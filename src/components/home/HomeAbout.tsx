@@ -1,7 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { ArrowRightIcon } from '@/components/ui/EditorialIcons';
+import { SectionEdgeAccent } from '@/components/ui/EditorialAccent';
 import styles from './HomeAbout.module.css';
 
 export function HomeAbout() {
@@ -11,54 +10,9 @@ export function HomeAbout() {
       className={styles.section}
       aria-labelledby="home-about-heading"
     >
+      <SectionEdgeAccent side="left" />
       <Container>
         <div className={styles.grid}>
-          <div className={styles.contentCol}>
-            <div className={styles.eyebrowGroup}>
-              <p className={styles.eyebrow}>About</p>
-              <span className={styles.eyebrowLine} aria-hidden="true" />
-            </div>
-            <h2 id="home-about-heading" className={styles.heading}>
-              Developer. Builder. <em>Learner.</em>
-            </h2>
-
-            <p className={styles.lead}>
-              From Darbhanga, Bihar — building practical backend systems through
-              steady, hands-on engineering.
-            </p>
-
-            <p className={styles.body}>
-              Getting my first personal laptop in the third year of my Diploma
-              at Government Polytechnic Darbhanga turned curiosity into daily
-              coding and debugging practice, leading me into my final year of
-              B.Tech CSE at Sandip University.
-            </p>
-
-            <p className={styles.body}>
-              Today I focus on clean API design, relational data modeling, and
-              dependable full-stack web interfaces.
-            </p>
-
-            <div className={styles.metaFooter}>
-              <ul className={styles.metaRow} aria-label="Quick background highlights">
-                <li>B.Tech CSE · Sandip University</li>
-                <li>Hometown · Darbhanga, Bihar</li>
-                <li>Focus · Backend &amp; APIs</li>
-              </ul>
-
-              <div className={styles.linksRow}>
-                <Link href="/about" className={styles.journeyLink}>
-                  <span>Read Full Story</span>
-                  <ArrowRightIcon size={14} />
-                </Link>
-                <Link href="/journey" className={styles.secondaryLink}>
-                  <span>Explore Journey</span>
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
           <div className={styles.mediaCol}>
             <div className={styles.portraitFrame}>
               <Image
@@ -70,6 +24,27 @@ export function HomeAbout() {
                 className={styles.portraitImg}
               />
             </div>
+          </div>
+
+          <div className={styles.contentCol}>
+            <div className={styles.eyebrowGroup}>
+              <span className={styles.eyebrowLine} aria-hidden="true" />
+              <p className={styles.eyebrow}>WHO I AM?</p>
+            </div>
+
+            <h2 id="home-about-heading" className={styles.heading}>
+              Developer. Builder.{' '}
+              <span className={styles.headingItalic}>Learner.</span>
+            </h2>
+
+            <p className={styles.body}>
+              I&apos;m Rishi Jha, a B.Tech Computer Science student with an
+              interest in backend and full-stack development. I enjoy learning
+              new technologies, exploring how software works, and solving
+              problems through hands-on development. I&apos;m focused on building
+              practical applications, strengthening my programming fundamentals,
+              and growing as a software developer.
+            </p>
           </div>
         </div>
       </Container>
